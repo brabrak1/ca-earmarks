@@ -1,11 +1,13 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import Link from "next/link";
 import { binOf, quantileBreaks } from "@/lib/bins";
 import type { ChamberKey } from "@/lib/data";
 import { formatDollars, formatPerResident } from "@/lib/format";
 import type { DistrictBreakdown, MapDistrict } from "@/lib/map-rows";
 import { CompareTray } from "./CompareTray";
+import { DistrictTable } from "./DistrictTable";
 import { EarmarkMap, MAP_COLORS, type MapPoint } from "./EarmarkMap";
 import { Segmented } from "./Segmented";
 import styles from "./DistrictsExplorer.module.css";
@@ -99,7 +101,6 @@ export function DistrictsExplorer({
   breakdowns,
   years,
   federalStart,
-  tables,
   source,
 }: {
   rows: Record<ChamberKey, MapDistrict[]>;
@@ -109,8 +110,6 @@ export function DistrictsExplorer({
   years: number[];
   /** First federal fiscal year with data. */
   federalStart: number;
-  /** The ranking table for each chamber, rendered on the server. */
-  tables: Record<ChamberKey, ReactNode>;
   /** Sources and as-of dates, shown under the legend. */
   source: ReactNode;
 }) {
@@ -120,12 +119,16 @@ export function DistrictsExplorer({
   // Pins are kept per district type, so switching back restores them.
   const [pinsBy, setPinsBy] = useState<Record<ChamberKey, string[]>>(NO_PINS);
   const [notice, setNotice] = useState("");
+  // On touch screens a tap opens this panel instead of pinning straight away.
+  const [tappedId, setTappedId] = useState<string | null>(null);
+  const panelRef = useRef<HTMLElement>(null);
   const tipRef = useRef<HTMLDivElement>(null);
   const pointRef = useRef<MapPoint | null>(null);
 
   const setChamber = (c: ChamberKey) => {
     setChamberState(c);
     setHoverId(null);
+    setTappedId(null);
     setNotice("");
   };
 
@@ -195,7 +198,15 @@ export function DistrictsExplorer({
   }, [list, measure]);
   const labels = binLabels(breaks, measure);
 
-  const hovered = hoverId ? byId.get(hoverId) : undefined;
+  const hovered = hoverId && !tappedId ? byId.get(hoverId) : undefined;
+  const tapped = tappedId ? byId.get(tappedId) : undefined;
+  useEffect(() => {
+    if (tappedId) panelRef.current?.focus();
+  }, [tappedId]);
+  const closePanel = () => {
+    setTappedId(null);
+    setHoverId(null);
+  };
   const pinned = pins.map((id) => byId.get(id)).filter((d): d is MapDistrict => !!d);
 
   // Keep the hover label inside the map, to the right of the pointer where it fits.
@@ -254,7 +265,12 @@ export function DistrictsExplorer({
               setHoverId(id);
               placeTip();
             }}
-            onSelect={togglePin}
+            onSelect={(id, { touch }) => {
+              if (touch) {
+                setTappedId(id);
+                setHoverId(id);
+              } else togglePin(id);
+            }}
           />
           {hovered ? (
             // The same figures are in the table, so the hover label is hidden from screen readers.
@@ -308,6 +324,43 @@ export function DistrictsExplorer({
         </div>
       </section>
 
+      {tapped ? (
+        <section
+          ref={panelRef}
+          tabIndex={-1}
+          className={styles.sheet}
+          aria-label={`${tapped.label} details`}
+        >
+          <Facts d={tapped} rank={ranks.get(tapped.id)} of={list.length} measure={measure} />
+          <div className={styles.sheetActions}>
+            <button
+              type="button"
+              className={`button ${pins.includes(tapped.id) ? "button-secondary" : ""}`}
+              onClick={() => {
+                // When the comparison is full, keep the panel open: its note explains why.
+                if (!pins.includes(tapped.id) && pins.length >= MAX_PINS) return;
+                togglePin(tapped.id);
+                closePanel();
+              }}
+              aria-disabled={!pins.includes(tapped.id) && pins.length >= MAX_PINS ? true : undefined}
+            >
+              {pins.includes(tapped.id) ? "Remove from compare" : "Add to compare"}
+            </button>
+            <Link href={`/district/${tapped.id}`} className="button button-secondary">
+              View district
+            </Link>
+            <button type="button" className="button button-secondary" onClick={closePanel}>
+              Close
+            </button>
+          </div>
+          {!pins.includes(tapped.id) && pins.length >= MAX_PINS ? (
+            <p className="small secondary">
+              {MAX_PINS} districts are pinned. Remove one to add {tapped.label}.
+            </p>
+          ) : null}
+        </section>
+      ) : null}
+
       <CompareTray
         chamber={chamber}
         districts={pinned}
@@ -325,9 +378,19 @@ export function DistrictsExplorer({
           {CHAMBER_LABEL[chamber]} districts ranked
         </h2>
         <p className="small secondary lede">
-          The same figures as the map, as a table. Change the district type above the map.
+          The same figures as the map, ranked by {MEASURE_TEXT[measure]}. Change the district type
+          and measure above the map. Add up to {MAX_PINS} districts to the comparison.
         </p>
-        {tables[chamber]}
+        <DistrictTable
+          chamber={chamber}
+          list={list}
+          ranks={ranks}
+          measure={measure}
+          pins={pins}
+          hoverId={hoverId}
+          full={pins.length >= MAX_PINS}
+          onToggle={togglePin}
+        />
       </section>
     </>
   );

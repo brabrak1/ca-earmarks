@@ -118,3 +118,31 @@
 .source p + p {
   margin-top: 4px;
 }
+
+/* Touch screens: a tapped district's figures in a panel along the bottom. */
+.sheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10;
+  max-height: 60vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px 16px 24px;
+  background: var(--color-card);
+  border-top: 2px solid var(--color-accent);
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+
+.sheet:focus-visible {
+  outline-offset: -4px;
+}
+
+.sheetActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}

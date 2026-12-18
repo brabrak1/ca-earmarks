@@ -1,21 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { DistrictsExplorer } from "@/components/DistrictsExplorer";
-import { RankTable } from "@/components/RankTable";
-import { CHAMBERS, data, type ChamberKey } from "@/lib/data";
+import { data } from "@/lib/data";
 import { formatDate } from "@/lib/format";
 import { breakdowns, COMPARE_YEARS, mapDistricts } from "@/lib/map-rows";
-import { totalsByChamber } from "@/lib/stats";
 
 export const metadata: Metadata = {
   title: "Project dollars by district",
   description:
     "A map of every California State Senate, Assembly and U.S. House district shaded by the state budget projects and federal earmarks placed in it, in total and per resident.",
 };
-
-const tables = Object.fromEntries(
-  CHAMBERS.map((c) => [c, <RankTable key={c} chamber={c} list={totalsByChamber[c]} />]),
-) as Record<ChamberKey, React.ReactNode>;
 
 export default function DistrictsPage() {
   const fedYears = data.federal.years;
@@ -39,7 +33,6 @@ export default function DistrictsPage() {
         breakdowns={breakdowns}
         years={COMPARE_YEARS}
         federalStart={fedYears[0]}
-        tables={tables}
         source={
           <>
             <p>

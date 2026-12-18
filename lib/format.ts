@@ -32,3 +32,9 @@ export function formatPerResident(n: number): string {
   if (n > 0 && n < 100) return `$${n.toFixed(2).replace(/\.00$/, "")}`;
   return `$${Math.round(n).toLocaleString("en-US")}`;
 }
+
+/** Residents as a whole number. House estimates come apportioned, so they
+ * arrive with fractions; the per-resident math keeps the unrounded figure. */
+export function formatResidents(n: number): string {
+  return Math.round(n).toLocaleString("en-US");
+}

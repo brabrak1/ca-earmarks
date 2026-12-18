@@ -58,6 +58,17 @@ function layerIds(c: ChamberKey) {
 
 const NONE: string[] = [];
 
+class NoWebGL extends Error {}
+
+function hasWebGL(): boolean {
+  try {
+    const c = document.createElement("canvas");
+    return !!(c.getContext("webgl2") ?? c.getContext("webgl"));
+  } catch {
+    return false;
+  }
+}
+
 export type MapPoint = { x: number; y: number };
 
 export function EarmarkMap({
@@ -77,12 +88,13 @@ export function EarmarkMap({
   label: string;
   /** A district under the pointer, or null when it leaves. */
   onHover?: (id: string | null, point: MapPoint | null) => void;
-  onSelect?: (id: string) => void;
+  /** A district clicked or tapped; `touch` is true for a finger tap. */
+  onSelect?: (id: string, how: { touch: boolean }) => void;
 }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MlMap | null>(null);
   const [ready, setReady] = useState(false);
-  const [failed, setFailed] = useState(false);
+  const [failed, setFailed] = useState<false | "webgl" | "error">(false);
   // The map's handlers are attached once, so they reach the latest callbacks here.
   const handlers = useRef({ onHover, onSelect });
   useEffect(() => {
@@ -95,6 +107,8 @@ export function EarmarkMap({
     let map: MlMap | null = null;
 
     (async () => {
+      // MapLibre needs WebGL. Without it, say so and point to the table.
+      if (!hasWebGL()) throw new NoWebGL();
       const [maplibregl, { Protocol }] = await Promise.all([
         import("maplibre-gl"),
         import("pmtiles"),
@@ -224,15 +238,18 @@ export function EarmarkMap({
           });
           m.on("click", ids.fill, (e: MapLayerMouseEvent) => {
             const id = e.features?.[0]?.id;
-            if (id !== undefined) handlers.current.onSelect?.(String(id));
+            const ev = e.originalEvent as PointerEvent;
+            const touch =
+              ev.pointerType === "touch" ||
+              (ev.pointerType == null && window.matchMedia("(hover: none)").matches);
+            if (id !== undefined) handlers.current.onSelect?.(String(id), { touch });
           });
         }
         setReady(true);
       });
     })().catch((err) => {
-      // Most often no WebGL. The table below has the same figures.
-      console.error(err);
-      if (!cancelled) setFailed(true);
+      if (!(err instanceof NoWebGL)) console.error(err);
+      if (!cancelled) setFailed(err instanceof NoWebGL ? "webgl" : "error");
     });
 
     return () => {
@@ -285,7 +302,11 @@ export function EarmarkMap({
       {failed ? (
         <div className={styles.overlay} role="alert">
           <p className={styles.error}>
-            The map couldn&apos;t load in this browser. The table below has the same figures.
+            {failed === "webgl"
+              ? "This browser can't draw the map (it needs WebGL)."
+              : "The map couldn't load."}{" "}
+            The ranking table below has the same figures, and each district can be added to the
+            comparison from there.
           </p>
         </div>
       ) : null}

@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import type { ChamberKey } from "@/lib/data";
-import { formatDollars, formatPerResident } from "@/lib/format";
+import { formatDollars, formatPerResident, formatResidents } from "@/lib/format";
 import type { DistrictBreakdown, MapDistrict } from "@/lib/map-rows";
 import type { Measure } from "./DistrictsExplorer";
 import { Portrait } from "./Portrait";
@@ -87,7 +87,7 @@ export function CompareTray({
                       </dd>
                       <dd className="small secondary">
                         {d.population != null
-                          ? `${d.population.toLocaleString("en-US")} residents`
+                          ? `${formatResidents(d.population)} residents`
                           : "No estimate"}
                       </dd>
                     </div>

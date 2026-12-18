@@ -1,0 +1,93 @@
+/* Scrolls sideways inside the card instead of widening the page. */
+.scroll {
+  /* Positioned, so the absolutely positioned (visually hidden) caption is
+     clipped here too instead of widening the page. */
+  position: relative;
+  margin-top: 16px;
+  overflow-x: auto;
+  border-radius: var(--radius-small);
+}
+
+.table {
+  min-width: 640px;
+}
+
+.table td,
+.table th {
+  vertical-align: middle;
+}
+
+.member {
+  display: block;
+}
+
+.district {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.tag {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 0 8px;
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-small);
+  font: 600 var(--type-label-size) / var(--type-label-line) var(--font-body);
+  color: var(--color-accent);
+}
+
+/* Pinned: accent bar at the start of the row plus the "Comparing" tag, so the
+   difference isn't color alone. */
+.pinned td {
+  background: var(--color-highlight);
+}
+
+.table td:first-child,
+.table th:first-child {
+  padding-left: 8px;
+  border-left: 4px solid transparent;
+}
+
+.pinned td:first-child {
+  border-left-color: var(--color-accent);
+}
+
+/* The district under the pointer on the map. */
+.hovered td {
+  background: var(--color-page);
+}
+
+.pinned.hovered td {
+  background: var(--color-map-2);
+}
+
+.button {
+  flex: none;
+  padding: 4px 16px;
+}
+
+.button[aria-disabled="true"] {
+  color: var(--color-text-secondary);
+  background: var(--color-page);
+  border-color: var(--color-border);
+}
+
+/* Phones: button under the name, so the per-resident column stays on screen
+   and the rest scrolls sideways. */
+@media (max-width: 600px) {
+  .table {
+    min-width: 560px;
+  }
+
+  .district {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .table td:nth-child(2) {
+    width: 160px;
+  }
+}

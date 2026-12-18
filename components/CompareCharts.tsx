@@ -189,29 +189,31 @@ export function CompareCharts({
                   />
                 ))}
               </BarChart>
-              <table className="visually-hidden">
-                <caption>Dollars by year in {d.label}</caption>
-                <thead>
-                  <tr>
-                    <th scope="col">Year</th>
-                    {series.map((s) => (
-                      <th key={s.key} scope="col">
-                        {s.name}
-                      </th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {b.years.map((y) => (
-                    <tr key={y.year}>
-                      <th scope="row">{y.year}</th>
+              <div className="visually-hidden">
+                <table>
+                  <caption>Dollars by year in {d.label}</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Year</th>
                       {series.map((s) => (
-                        <td key={s.key}>{formatDollars(y[s.key])}</td>
+                        <th key={s.key} scope="col">
+                          {s.name}
+                        </th>
                       ))}
                     </tr>
-                  ))}
-                </tbody>
-              </table>
+                  </thead>
+                  <tbody>
+                    {b.years.map((y) => (
+                      <tr key={y.year}>
+                        <th scope="row">{y.year}</th>
+                        {series.map((s) => (
+                          <td key={s.key}>{formatDollars(y[s.key])}</td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
             </figure>
           ))}
         </div>
@@ -341,23 +343,25 @@ export function CompareCharts({
                       />
                     </Bar>
                   </BarChart>
-                  <table className="visually-hidden">
-                    <caption>Top recipients in {d.label}</caption>
-                    <thead>
-                      <tr>
-                        <th scope="col">Recipient</th>
-                        <th scope="col">Dollars</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {b.recipients.map((r) => (
-                        <tr key={r.name}>
-                          <th scope="row">{r.name}</th>
-                          <td>{formatDollars(r.amount)}</td>
+                  <div className="visually-hidden">
+                    <table>
+                      <caption>Top recipients in {d.label}</caption>
+                      <thead>
+                        <tr>
+                          <th scope="col">Recipient</th>
+                          <th scope="col">Dollars</th>
                         </tr>
-                      ))}
-                    </tbody>
-                  </table>
+                      </thead>
+                      <tbody>
+                        {b.recipients.map((r) => (
+                          <tr key={r.name}>
+                            <th scope="row">{r.name}</th>
+                            <td>{formatDollars(r.amount)}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
                 </>
               ) : (
                 <p className="small secondary">No projects placed here.</p>
