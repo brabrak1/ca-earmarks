@@ -1,0 +1,22 @@
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tile {
+  border: var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.value {
+  font: 700 var(--type-stat-size) / var(--type-stat-line) var(--font-heading);
+  font-variant-numeric: tabular-nums;
+}

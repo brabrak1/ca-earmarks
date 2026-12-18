@@ -1,0 +1,177 @@
+import {
+  CHAMBERS,
+  districts,
+  earmarks,
+  type ChamberKey,
+  type District,
+  type Earmark,
+  type FederalMember,
+} from "./data";
+
+export function total(list: { amount: number }[]): number {
+  return list.reduce((s, p) => s + p.amount, 0);
+}
+
+/** "$1.2 million", "$850,000", "$3.4 billion". */
+export function formatDollars(n: number): string {
+  if (n >= 1e9) return `$${(n / 1e9).toFixed(1).replace(/\.0$/, "")} billion`;
+  if (n >= 1e6) return `$${(n / 1e6).toFixed(n >= 1e8 ? 0 : 1).replace(/\.0$/, "")} million`;
+  return `$${Math.round(n).toLocaleString("en-US")}`;
+}
+
+/** Budget Act of 2026 covers fiscal year 2026–27. */
+export function stateFiscalYear(year: number): string {
+  return `${year}–${String((year + 1) % 100).padStart(2, "0")}`;
+}
+
+/** Sum of amounts per year, oldest first, with years that had none filled in as 0. */
+export function byYear(list: Earmark[], years: number[]): { year: number; amount: number; count: number }[] {
+  return years.map((year) => {
+    const rows = list.filter((p) => p.year === year);
+    return { year, amount: total(rows), count: rows.length };
+  });
+}
+
+/** Projects placed at an address or in a named city, town or neighborhood. */
+export function isPlaced(p: Earmark): boolean {
+  return p.level === "place" || p.level === "point";
+}
+
+/**
+ * A project that names several places lists each place's districts, so its shares
+ * can add up to more than 1. Scaling them back to 1 keeps the project's dollars whole.
+ */
+export function splitScale(shares: [string, number][]): number {
+  const sum = shares.reduce((s, [, x]) => s + x, 0);
+  return sum > 1 ? 1 / sum : 1;
+}
+
+/**
+ * Dollars a district gets from projects placed in it. A project in a city split
+ * between districts counts toward each by the share of the city's residents in it,
+ * so the shares of one project add up to its amount. County-wide and unplaced
+ * projects aren't counted.
+ */
+export type DistrictTotal = {
+  district: District;
+  amount: number;
+  count: number;
+  stateAmount: number;
+  federalAmount: number;
+};
+
+function districtTotals(chamber: ChamberKey): DistrictTotal[] {
+  const acc = new Map<string, DistrictTotal>();
+  for (const d of districts) {
+    if (d.chamber === chamber) {
+      acc.set(d.id, { district: d, amount: 0, count: 0, stateAmount: 0, federalAmount: 0 });
+    }
+  }
+  for (const p of earmarks) {
+    if (!isPlaced(p)) continue;
+    const shares = p.districts[chamber] ?? [];
+    const scale = splitScale(shares);
+    for (const [id, share] of shares) {
+      const t = acc.get(id);
+      if (!t) continue;
+      const dollars = p.amount * share * scale;
+      t.amount += dollars;
+      t.count += 1;
+      if (p.source === "state") t.stateAmount += dollars;
+      else t.federalAmount += dollars;
+    }
+  }
+  return [...acc.values()].sort((a, b) => b.amount - a.amount);
+}
+
+export const totalsByChamber: Record<ChamberKey, DistrictTotal[]> = Object.fromEntries(
+  CHAMBERS.map((c) => [c, districtTotals(c)]),
+) as Record<ChamberKey, DistrictTotal[]>;
+
+export function districtRank(id: string): { rank: number; of: number; total: DistrictTotal } | null {
+  const chamber = id.split("-")[0] as ChamberKey;
+  const list = totalsByChamber[chamber];
+  const i = list?.findIndex((t) => t.district.id === id) ?? -1;
+  if (i < 0) return null;
+  return { rank: i + 1, of: list.length, total: list[i] };
+}
+
+/** One placed project's share in a district, or null if it isn't there. */
+export function shareIn(p: Earmark, id: string): number | null {
+  const chamber = id.split("-")[0] as ChamberKey;
+  const hit = p.districts[chamber]?.find(([d]) => d === id);
+  return hit ? hit[1] : null;
+}
+
+export type MemberTotal = {
+  member: FederalMember;
+  /** Every district the member held when a request was funded, e.g. ["CA-12", "CA-11"]. */
+  districtsHeld: string[];
+  amount: number;
+  count: number;
+  /** Dollars of projects the member requested with another member. */
+  sharedAmount: number;
+  projects: Earmark[];
+};
+
+/** House members by the federal dollars they requested. A joint request counts in full for each. */
+export const memberTotals: MemberTotal[] = (() => {
+  const acc = new Map<string, MemberTotal>();
+  for (const p of earmarks) {
+    if (p.source !== "federal") continue;
+    for (const m of p.requestedBy) {
+      let t = acc.get(m.bioguide);
+      if (!t) {
+        t = { member: m, districtsHeld: [], amount: 0, count: 0, sharedAmount: 0, projects: [] };
+        acc.set(m.bioguide, t);
+      }
+      t.amount += p.amount;
+      t.count += 1;
+      if (p.requestedBy.length > 1) t.sharedAmount += p.amount;
+      if (!t.districtsHeld.includes(m.district)) t.districtsHeld.push(m.district);
+      t.projects.push(p);
+    }
+  }
+  return [...acc.values()].sort((a, b) => b.amount - a.amount);
+})();
+
+export const memberByBioguide: Record<string, MemberTotal> = Object.fromEntries(
+  memberTotals.map((t) => [t.member.bioguide, t]),
+);
+
+export type RecipientTotal = {
+  name: string;
+  amount: number;
+  stateAmount: number;
+  federalAmount: number;
+  count: number;
+};
+
+/** Normalizes "City of Fresno" and "the City of Fresno," to one key. */
+export function recipientKey(name: string): string {
+  return name
+    .toLowerCase()
+    .replace(/[’']/g, "'")
+    .replace(/^the\s+/, "")
+    .replace(/[.,;:\s]+$/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+export const recipientTotals: RecipientTotal[] = (() => {
+  const acc = new Map<string, RecipientTotal>();
+  for (const p of earmarks) {
+    if (!p.recipient) continue;
+    const key = recipientKey(p.recipient);
+    let t = acc.get(key);
+    if (!t) {
+      t = { name: p.recipient.replace(/[.,;:\s]+$/g, ""), amount: 0, stateAmount: 0, federalAmount: 0, count: 0 };
+      acc.set(key, t);
+    }
+    t.amount += p.amount;
+    t.count += 1;
+    if (p.source === "state") t.stateAmount += p.amount;
+    else t.federalAmount += p.amount;
+  }
+  return [...acc.values()].sort((a, b) => b.amount - a.amount);
+})();
