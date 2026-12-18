@@ -111,6 +111,50 @@ export function districtRank(id: string): { rank: number; of: number; total: Dis
   return { rank: i + 1, of: list.length, total: list[i] };
 }
 
+/**
+ * Every project placed in a district, with the district's share of it: the share of
+ * the place's residents who live there, scaled so a project naming several places
+ * still adds up to its amount. The same weights as the district totals.
+ */
+export function placedInDistrict(id: string): { project: Earmark; share: number }[] {
+  const chamber = id.split("-")[0] as ChamberKey;
+  const out: { project: Earmark; share: number }[] = [];
+  for (const p of earmarks) {
+    if (!isPlaced(p)) continue;
+    const shares = p.districts[chamber] ?? [];
+    const hit = shares.find(([d]) => d === id);
+    if (hit) out.push({ project: p, share: hit[1] * splitScale(shares) });
+  }
+  return out;
+}
+
+export type DistrictBreakdown = {
+  /** Share-weighted dollars per year: Budget Act year for state, fiscal year for federal. */
+  years: { year: number; state: number; federal: number }[];
+  /** The five recipients with the most share-weighted dollars here. */
+  recipients: { name: string; amount: number }[];
+};
+
+/** A district's share-weighted dollars by year and its top recipients, for the compare view. */
+export function districtBreakdown(id: string, years: number[], top = 5): DistrictBreakdown {
+  const byYearMap = new Map(years.map((y) => [y, { year: y, state: 0, federal: 0 }]));
+  const recipients = new Map<string, { name: string; amount: number }>();
+  for (const { project: p, share } of placedInDistrict(id)) {
+    const dollars = p.amount * share;
+    const y = byYearMap.get(p.year);
+    if (y) y[p.source] += dollars;
+    const name = p.recipient ? p.recipient.replace(/[.,;:\s]+$/g, "") : "No recipient named";
+    const key = p.recipient ? recipientKey(p.recipient) : "";
+    const r = recipients.get(key) ?? { name, amount: 0 };
+    r.amount += dollars;
+    recipients.set(key, r);
+  }
+  return {
+    years: [...byYearMap.values()],
+    recipients: [...recipients.values()].sort((a, b) => b.amount - a.amount).slice(0, top),
+  };
+}
+
 /** One placed project's share in a district, or null if it isn't there. */
 export function shareIn(p: Earmark, id: string): number | null {
   const chamber = id.split("-")[0] as ChamberKey;

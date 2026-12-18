@@ -69,29 +69,11 @@
   font-variant-numeric: tabular-nums;
 }
 
-.chosen {
-  min-height: 24px;
-}
-
-.chosenBox {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 16px;
-  border: 2px solid var(--color-accent);
+.notice {
+  color: var(--color-text);
+  padding: 8px 16px;
+  border: var(--border);
   border-radius: var(--radius);
-}
-
-.chosenFacts {
-  min-width: 0;
-  flex: 1 1 280px;
-}
-
-.chosenActions {
-  display: flex;
-  gap: 8px;
 }
 
 .legend {

@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { earmarks } from "./data";
 import { binOf, quantileBreaks } from "./bins";
 import {
+  districtBreakdown,
   isPlaced,
   memberTotals,
   perResident,
@@ -84,5 +85,24 @@ describe("map bins", () => {
     expect(binOf(0, [1, 2])).toBe(-1);
     expect(binOf(null, [1, 2])).toBe(-1);
     expect(binOf(5, [1, 2])).toBe(2);
+  });
+});
+
+describe("district breakdown", () => {
+  it("adds up, year by year, to each district's share-weighted total", () => {
+    const years = Array.from({ length: 30 }, (_, i) => 2000 + i);
+    for (const c of ["sd", "ad", "ca"] as const) {
+      for (const t of totalsByChamber[c]) {
+        const b = districtBreakdown(t.district.id, years);
+        const state = b.years.reduce((s, y) => s + y.state, 0);
+        const federal = b.years.reduce((s, y) => s + y.federal, 0);
+        expect(state, t.district.id).toBeCloseTo(t.stateAmount, 2);
+        expect(federal, t.district.id).toBeCloseTo(t.federalAmount, 2);
+        expect(b.recipients.length).toBeLessThanOrEqual(5);
+        for (let i = 1; i < b.recipients.length; i++) {
+          expect(b.recipients[i].amount).toBeLessThanOrEqual(b.recipients[i - 1].amount);
+        }
+      }
+    }
   });
 });

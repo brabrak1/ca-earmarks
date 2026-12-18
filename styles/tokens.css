@@ -56,6 +56,10 @@
   --color-money-3: #62b47b;
   --color-money-4: #2f8a50;
   --color-money-5: #145c33;
+  /* State vs. federal in charts. Checked with the dataviz palette validator: CVD
+     separation ΔE 27.6 (protan), 3:1 or better on white. */
+  --color-state: #1f5fcc;
+  --color-federal: #b85c00;
   --color-improve: #1c7a48;
   --color-worsen: #b3261e;
   --color-ca-line: #9aa1ad;

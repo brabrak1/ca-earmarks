@@ -4,7 +4,7 @@ import { DistrictsExplorer } from "@/components/DistrictsExplorer";
 import { RankTable } from "@/components/RankTable";
 import { CHAMBERS, data, type ChamberKey } from "@/lib/data";
 import { formatDate } from "@/lib/format";
-import { mapDistricts } from "@/lib/map-rows";
+import { breakdowns, COMPARE_YEARS, mapDistricts } from "@/lib/map-rows";
 import { totalsByChamber } from "@/lib/stats";
 
 export const metadata: Metadata = {
@@ -36,6 +36,9 @@ export default function DistrictsPage() {
       </section>
       <DistrictsExplorer
         rows={mapDistricts}
+        breakdowns={breakdowns}
+        years={COMPARE_YEARS}
+        federalStart={fedYears[0]}
         tables={tables}
         source={
           <>

@@ -1,0 +1,79 @@
+.tray {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.hint {
+  padding: 24px;
+  border: 1px dashed var(--color-ca-line);
+  border-radius: var(--radius);
+  color: var(--color-text-secondary);
+  text-align: center;
+}
+
+.cards {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.cards[data-count="1"] {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 400px;
+}
+
+.cards[data-count="2"] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px;
+  border: 2px solid var(--color-accent);
+  border-radius: var(--radius);
+}
+
+.cardTitle {
+  font: 600 var(--type-section-size) / var(--type-section-line) var(--font-heading);
+}
+
+.figures {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.figures dd {
+  margin: 0;
+}
+
+.value {
+  font: 700 var(--type-section-size) / var(--type-section-line) var(--font-heading);
+  font-variant-numeric: tabular-nums;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.chartsLoading {
+  height: 480px;
+  border-radius: var(--radius);
+}
+
+@media (max-width: 767px) {
+  .cards,
+  .cards[data-count="2"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

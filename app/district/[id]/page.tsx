@@ -9,20 +9,16 @@ import {
   CHAMBER_LABEL,
   districtById,
   districts,
-  earmarks,
   members,
   TITLE,
-  type ChamberKey,
 } from "@/lib/data";
 import { joinNames } from "@/lib/format";
 import {
   byYear,
   districtRank,
   formatDollars,
-  isPlaced,
   memberByBioguide,
-  shareIn,
-  splitScale,
+  placedInDistrict,
   total,
 } from "@/lib/stats";
 import { FEDERAL_YEARS, STATE_YEARS } from "@/lib/years";
@@ -36,15 +32,7 @@ export function generateStaticParams() {
 
 /** Projects placed in a district, with the district's share of each. */
 function placedIn(id: string): TableRow[] {
-  const chamber = id.split("-")[0] as ChamberKey;
-  const out: TableRow[] = [];
-  for (const p of earmarks) {
-    if (!isPlaced(p)) continue;
-    const share = shareIn(p, id);
-    if (share == null) continue;
-    out.push({ ...p, share: share * splitScale(p.districts[chamber] ?? []) });
-  }
-  return out;
+  return placedInDistrict(id).map(({ project, share }) => ({ ...project, share }));
 }
 
 export async function generateMetadata({ params }: PageProps<"/district/[id]">): Promise<Metadata> {

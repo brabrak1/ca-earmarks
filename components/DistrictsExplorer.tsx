@@ -1,11 +1,11 @@
 "use client";
 
-import Link from "next/link";
-import { useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { binOf, quantileBreaks } from "@/lib/bins";
 import type { ChamberKey } from "@/lib/data";
 import { formatDollars, formatPerResident } from "@/lib/format";
-import type { MapDistrict } from "@/lib/map-rows";
+import type { DistrictBreakdown, MapDistrict } from "@/lib/map-rows";
+import { CompareTray } from "./CompareTray";
 import { EarmarkMap, MAP_COLORS, type MapPoint } from "./EarmarkMap";
 import { Segmented } from "./Segmented";
 import styles from "./DistrictsExplorer.module.css";
@@ -20,17 +20,20 @@ const CHAMBER_LABEL = Object.fromEntries(CHAMBER_OPTIONS.map((o) => [o.key, o.la
   string
 >;
 
-type Measure = "perResident" | "total";
+export type Measure = "perResident" | "total";
 const MEASURE_OPTIONS: { key: Measure; label: string }[] = [
   { key: "perResident", label: "Dollars per resident" },
   { key: "total", label: "Total dollars" },
 ];
-const MEASURE_TEXT: Record<Measure, string> = {
+export const MEASURE_TEXT: Record<Measure, string> = {
   perResident: "project dollars per resident",
   total: "total project dollars",
 };
 
 const BINS = 5;
+/** Most districts that can be pinned for comparison at once. */
+export const MAX_PINS = 3;
+const NO_PINS: Record<ChamberKey, string[]> = { sd: [], ad: [], ca: [] };
 
 function valueOf(d: MapDistrict, m: Measure): number | null {
   return m === "total" ? d.amount : d.perResident;
@@ -93,10 +96,19 @@ function Facts({
 
 export function DistrictsExplorer({
   rows,
+  breakdowns,
+  years,
+  federalStart,
   tables,
   source,
 }: {
   rows: Record<ChamberKey, MapDistrict[]>;
+  /** By-year dollars and top recipients for each district, for the compare charts. */
+  breakdowns: Record<string, DistrictBreakdown>;
+  /** The years the by-year chart covers. */
+  years: number[];
+  /** First federal fiscal year with data. */
+  federalStart: number;
   /** The ranking table for each chamber, rendered on the server. */
   tables: Record<ChamberKey, ReactNode>;
   /** Sources and as-of dates, shown under the legend. */
@@ -105,15 +117,63 @@ export function DistrictsExplorer({
   const [chamber, setChamberState] = useState<ChamberKey>("ad");
   const [measure, setMeasure] = useState<Measure>("perResident");
   const [hoverId, setHoverId] = useState<string | null>(null);
-  const [chosenId, setChosenId] = useState<string | null>(null);
+  // Pins are kept per district type, so switching back restores them.
+  const [pinsBy, setPinsBy] = useState<Record<ChamberKey, string[]>>(NO_PINS);
+  const [notice, setNotice] = useState("");
   const tipRef = useRef<HTMLDivElement>(null);
   const pointRef = useRef<MapPoint | null>(null);
 
   const setChamber = (c: ChamberKey) => {
     setChamberState(c);
-    setChosenId(null);
     setHoverId(null);
+    setNotice("");
   };
+
+  const pins = pinsBy[chamber];
+  function togglePin(id: string) {
+    const cur = pinsBy[chamber];
+    const label = rows[chamber].find((d) => d.id === id)?.label ?? id;
+    if (cur.includes(id)) {
+      setPinsBy({ ...pinsBy, [chamber]: cur.filter((x) => x !== id) });
+      setNotice(`Removed ${label} from the comparison.`);
+    } else if (cur.length >= MAX_PINS) {
+      setNotice(`You can compare up to ${MAX_PINS} districts. Remove one to add ${label}.`);
+    } else {
+      setPinsBy({ ...pinsBy, [chamber]: [...cur, id] });
+      setNotice(`Added ${label} to the comparison.`);
+    }
+  }
+
+  // Read ?chamber=ad&compare=ad-52,ad-31 once on load, so a comparison can be shared.
+  const [loadedUrl, setLoadedUrl] = useState(false);
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search);
+    const c = q.get("chamber") as ChamberKey | null;
+    const valid = c && c in rows ? c : null;
+    const ids = (q.get("compare") ?? "").split(",").filter(Boolean);
+    const target = valid ?? (ids[0]?.split("-")[0] as ChamberKey | undefined);
+    if (target && target in rows) {
+      const known = new Set(rows[target].map((d) => d.id));
+      // Reading the address on load is an external sync, not derived state.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setChamberState(target);
+      setPinsBy({ ...NO_PINS, [target]: [...new Set(ids)].filter((id) => known.has(id)).slice(0, MAX_PINS) });
+    }
+    setLoadedUrl(true);
+  }, [rows]);
+
+  // Keep the address in step, without adding a history entry for every click.
+  useEffect(() => {
+    if (!loadedUrl) return;
+    const q = new URLSearchParams(window.location.search);
+    q.set("chamber", chamber);
+    if (pins.length) q.set("compare", pins.join(","));
+    else q.delete("compare");
+    const next = `${window.location.pathname}?${q.toString()}`.replace(/%2C/g, ",");
+    if (next !== `${window.location.pathname}${window.location.search}`) {
+      window.history.replaceState(null, "", next);
+    }
+  }, [loadedUrl, chamber, pins]);
 
   const list = rows[chamber];
   const byId = useMemo(() => new Map(list.map((d) => [d.id, d])), [list]);
@@ -136,8 +196,7 @@ export function DistrictsExplorer({
   const labels = binLabels(breaks, measure);
 
   const hovered = hoverId ? byId.get(hoverId) : undefined;
-  const chosen = chosenId ? byId.get(chosenId) : undefined;
-  const outlined = useMemo(() => (chosenId ? [chosenId] : []), [chosenId]);
+  const pinned = pins.map((id) => byId.get(id)).filter((d): d is MapDistrict => !!d);
 
   // Keep the hover label inside the map, to the right of the pointer where it fits.
   function placeTip() {
@@ -188,50 +247,36 @@ export function DistrictsExplorer({
           <EarmarkMap
             chamber={chamber}
             bins={bins}
-            outlined={outlined}
+            outlined={pins}
             label={`Map of California ${CHAMBER_LABEL[chamber]} districts shaded by ${MEASURE_TEXT[measure]}. The ranking table below has the same figures.`}
             onHover={(id, point) => {
               pointRef.current = point;
               setHoverId(id);
               placeTip();
             }}
-            onSelect={(id) => setChosenId((cur) => (cur === id ? null : id))}
+            onSelect={togglePin}
           />
           {hovered ? (
             // The same figures are in the table, so the hover label is hidden from screen readers.
             <div ref={tipRef} className={styles.tip} aria-hidden="true">
               <Facts d={hovered} rank={ranks.get(hovered.id)} of={list.length} measure={measure} />
-              <p className={styles.tipHint}>Click for details and a link to the district</p>
+              <p className={styles.tipHint}>
+                {pins.includes(hovered.id)
+                  ? "Click to remove it from the comparison"
+                  : pins.length >= MAX_PINS
+                    ? `${MAX_PINS} districts pinned: remove one to add this`
+                    : "Click to compare it with others"}
+              </p>
             </div>
           ) : null}
         </div>
 
-        <div className={styles.chosen} aria-live="polite">
-          {chosen ? (
-            <div className={styles.chosenBox}>
-              <div className={styles.chosenFacts}>
-                <Facts d={chosen} rank={ranks.get(chosen.id)} of={list.length} measure={measure} />
-              </div>
-              <div className={styles.chosenActions}>
-                <Link href={`/district/${chosen.id}`} className="button">
-                  View district
-                </Link>
-                <button
-                  type="button"
-                  className="button button-secondary"
-                  onClick={() => setChosenId(null)}
-                >
-                  Close
-                </button>
-              </div>
-            </div>
-          ) : (
-            <p className="small secondary">
-              Hover over a district for its figures, or click or tap one for details and a link
-              to its page.
-            </p>
-          )}
-        </div>
+        <p className="visually-hidden" aria-live="polite">
+          {notice}
+        </p>
+        {notice && pins.length >= MAX_PINS && notice.startsWith("You can") ? (
+          <p className={`small ${styles.notice}`}>{notice}</p>
+        ) : null}
 
         <div className={styles.legend}>
           <p className="label" id="map-legend">
@@ -262,6 +307,18 @@ export function DistrictsExplorer({
           <div className={`small secondary ${styles.source}`}>{source}</div>
         </div>
       </section>
+
+      <CompareTray
+        chamber={chamber}
+        districts={pinned}
+        breakdowns={breakdowns}
+        years={years}
+        federalStart={federalStart}
+        ranks={ranks}
+        of={list.length}
+        measure={measure}
+        onRemove={togglePin}
+      />
 
       <section className="card" aria-labelledby="rank-heading">
         <h2 id="rank-heading" className="section-heading">
