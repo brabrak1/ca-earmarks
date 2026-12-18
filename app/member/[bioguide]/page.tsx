@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BarList } from "@/components/BarList";
+import { Portrait } from "@/components/Portrait";
 import { ProjectTable } from "@/components/ProjectTable";
 import { Stats } from "@/components/Stats";
 import { formatDollars, memberByBioguide, memberTotals, byYear, recipientKey } from "@/lib/stats";
@@ -32,10 +33,15 @@ export default async function MemberPage({ params }: PageProps<"/member/[bioguid
   return (
     <>
       <section className="card" aria-labelledby="member-title">
-        <p className="label">U.S. House · {t.districtsHeld.join(", ")}</p>
-        <h1 id="member-title" className="page-title">
-          Earmarks requested by Rep. {t.member.name}
-        </h1>
+        <div className="page-head">
+          <Portrait personKey={t.member.bioguide} name={t.member.name} title="Rep." size="large" />
+          <div>
+            <p className="label">U.S. House · {t.districtsHeld.join(", ")}</p>
+            <h1 id="member-title" className="page-title">
+              Earmarks requested by Rep. {t.member.name}
+            </h1>
+          </div>
+        </div>
         <p className="lede">
           Federal Community Project Funding enacted since fiscal year {FEDERAL_YEARS[0]}, as the
           House and Senate Appropriations Committees disclose it.{" "}

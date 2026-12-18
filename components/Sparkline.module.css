@@ -1,0 +1,15 @@
+.wrap {
+  display: inline-flex;
+}
+
+.svg {
+  display: block;
+}
+
+.bar {
+  fill: var(--color-accent);
+}
+
+.zero {
+  fill: var(--color-border);
+}

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BarList } from "@/components/BarList";
+import { Portrait } from "@/components/Portrait";
 import { ProjectTable, type TableRow } from "@/components/ProjectTable";
 import { Stats } from "@/components/Stats";
 import {
@@ -25,6 +26,7 @@ import {
   total,
 } from "@/lib/stats";
 import { FEDERAL_YEARS, STATE_YEARS } from "@/lib/years";
+import styles from "./page.module.css";
 
 export const dynamicParams = false;
 
@@ -80,16 +82,32 @@ export default async function DistrictPage({ params }: PageProps<"/district/[id]
         <h1 id="district-title" className="page-title">
           {d.name} ({d.label})
         </h1>
+        {m?.name && m.status !== "vacant" ? (
+          <div className={`person ${styles.rep}`}>
+            <Portrait
+              personKey={d.chamber === "ca" ? m.bioguide : d.id}
+              name={m.name}
+              title={TITLE[d.chamber]}
+            />
+            <p>
+              <span className="label">
+                {m.status === "elect" ? `${TITLE[d.chamber]}-elect` : TITLE[d.chamber]}
+              </span>
+              <br />
+              {rep ? (
+                <Link href={`/member/${rep.member.bioguide}`} className={styles.repName}>
+                  {m.name}
+                </Link>
+              ) : (
+                <span className={styles.repName}>{m.name}</span>
+              )}
+              {m.party ? <span className="secondary"> ({m.party})</span> : null}
+              {m.statusText ? <span className="small secondary"> · {m.statusText}</span> : null}
+            </p>
+          </div>
+        ) : null}
         <p className="lede">
-          {m?.name ? (
-            <>
-              {TITLE[d.chamber]} {m.name}
-              {m.party ? ` (${m.party})` : ""}
-              {m.statusText ? `. ${m.statusText}` : ""}.{" "}
-            </>
-          ) : m?.status === "vacant" ? (
-            <>This seat is vacant. </>
-          ) : null}
+          {m?.status === "vacant" ? <>This seat is vacant. </> : null}
           Covers parts of {joinNames(d.counties.map((c) => c.name))}{" "}
           {d.counties.length === 1 ? "County" : "counties"}.{" "}
           <a href={`https://districtpulse.vercel.app/district/${d.id}`}>

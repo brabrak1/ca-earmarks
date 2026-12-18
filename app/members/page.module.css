@@ -1,0 +1,84 @@
+.grid {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  height: 100%;
+  padding: 16px;
+  background: var(--color-card);
+  border: var(--border);
+  border-radius: var(--radius);
+}
+
+.card:hover {
+  border-color: var(--color-map-3);
+}
+
+.card:has(a:focus-visible) {
+  outline: var(--focus-ring-width) solid var(--color-accent);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.name {
+  font: 600 var(--type-body-size) / var(--type-body-line) var(--font-heading);
+}
+
+/* The whole card is the link's click target; focus shows on the card. */
+.name a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius);
+}
+
+.name a:focus-visible {
+  outline: none;
+}
+
+.rank,
+.count {
+  display: block;
+}
+
+.figures {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: auto;
+}
+
+.amount {
+  font: 700 var(--type-section-size) / var(--type-section-line) var(--font-heading);
+  font-variant-numeric: tabular-nums;
+}
+
+.years {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.tableView {
+  margin-top: 24px;
+}
+
+.tableView > div {
+  overflow-x: auto;
+}
+
+.tableView summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--color-accent);
+}

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { data } from "@/lib/data";
 import { formatDate } from "@/lib/format";
+import { portraitsGenerated } from "@/lib/portraits";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
@@ -77,6 +78,21 @@ export default function Methodology() {
           Recipients are grouped by name as each bill writes it, ignoring case, a leading
           &ldquo;the&rdquo; and trailing punctuation. Different spellings of the same
           organization can still appear separately.
+        </p>
+      </section>
+
+      <section id="portraits" className={styles.body}>
+        <h2 className="section-heading">Portraits</h2>
+        <p>
+          House members&apos; portraits are official congressional photos from the{" "}
+          <a href="https://github.com/unitedstates/images">unitedstates/images</a> project, found
+          by each member&apos;s Bioguide ID. State senators&apos; and Assemblymembers&apos;
+          portraits are the official photos the{" "}
+          <a href="https://www.senate.ca.gov/senators">California State Senate</a> and{" "}
+          <a href="https://www.assembly.ca.gov/assemblymembers">California State Assembly</a>{" "}
+          publish, as District Pulse lists them. Each is copied and resized when the data is
+          copied, last on {formatDate(portraitsGenerated)}. A member without an official photo
+          yet, such as a member-elect, is shown with initials.
         </p>
       </section>
 

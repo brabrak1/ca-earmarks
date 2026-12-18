@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { BarList } from "@/components/BarList";
 import { ChamberTabs } from "@/components/ChamberTabs";
+import { Portrait } from "@/components/Portrait";
 import { Stats } from "@/components/Stats";
 import { CHAMBER_LABEL, CHAMBERS, data, earmarks } from "@/lib/data";
 import {
@@ -162,6 +163,9 @@ export default function Home() {
               display: formatDollars(t.amount),
               detail: `${t.count} projects`,
               href: `/member/${t.member.bioguide}`,
+              image: (
+                <Portrait personKey={t.member.bioguide} name={t.member.name} title="Rep." size="small" />
+              ),
             }))}
           />
           <p className={`small secondary ${styles.note}`}>

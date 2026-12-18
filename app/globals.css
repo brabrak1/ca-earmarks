@@ -234,3 +234,31 @@ button {
   background: var(--color-page);
   border-color: var(--color-border);
 }
+
+/* ---------- Person rows: portrait beside a name or title ---------- */
+.person {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.person > :last-child {
+  min-width: 0;
+}
+
+.page-head {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.page-head > :last-child {
+  min-width: 0;
+}
+
+@media (max-width: 480px) {
+  .page-head {
+    align-items: flex-start;
+    gap: 16px;
+  }
+}

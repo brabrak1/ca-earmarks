@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 import styles from "./BarList.module.css";
 
 export type Bar = {
@@ -10,6 +11,8 @@ export type Bar = {
   /** Read out with the row and shown on hover, e.g. "54 projects". */
   detail?: string;
   href?: string;
+  /** Shown before the label, e.g. a small portrait. */
+  image?: ReactNode;
 };
 
 /** One-series horizontal bars, values labeled at the end. */
@@ -21,8 +24,11 @@ export function BarList({ bars, label, emptyText = "None" }: { bars: Bar[]; labe
         const tip = `${b.label}: ${b.display}${b.detail ? ` · ${b.detail}` : ""}`;
         return (
           <li key={b.key} className={styles.row} title={tip}>
-            <span className={styles.label}>
-              {b.href ? <Link href={b.href}>{b.label}</Link> : b.label}
+            <span className={b.image ? `${styles.label} ${styles.withImage}` : styles.label}>
+              {b.image}
+              <span className={styles.labelText}>
+                {b.href ? <Link href={b.href}>{b.label}</Link> : b.label}
+              </span>
             </span>
             <span className={styles.track} aria-hidden="true">
               {b.value > 0 ? (

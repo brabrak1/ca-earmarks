@@ -1,0 +1,7 @@
+.rep {
+  margin-top: 16px;
+}
+
+.repName {
+  font: 600 var(--type-section-size) / var(--type-section-line) var(--font-heading);
+}

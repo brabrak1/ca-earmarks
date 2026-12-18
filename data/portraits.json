@@ -1,0 +1,749 @@
+{
+ "generated": "2026-12-17",
+ "portraits": {
+  "A000371": {
+   "file": "/portraits/A000371.webp",
+   "source": "https://unitedstates.github.io/images/congress/225x275/A000371.jpg"
+  },
+  "B001270": {
+   "file": "/portraits/B001270.webp",
+   "source": "https://unitedstates.github.io/images/congress/225x275/B001270.jpg"
+  },
+  "B001285": {
+   "file": "/portraits/B001285.webp",
+   "source": "https://unitedstates.github.io/images/congress/225x275/B001285.jpg"
+  },
+  "B001287": {
+   "file": "/portraits/B001287.webp",
+   "source": "https://unitedstates.github.io/images/congress/225x275/B001287.jpg"
+  },
+  "B001300": {
+   "file": "/portraits/B001300.webp",
+   "source": "https://unitedstates.github.io/images/congress/225x275/B001300.jpg"
+  },
+  "C000059": {
+   "file": "/portraits/C000059.webp",
+   "source": "https://unitedstates.github.io/images/congress/225x275/C000059.jpg"
+  },
+  "C001059": {
+   "file": "/portraits/C001059.webp",
+   "source": "https://unitedstates.github.io/images/congress/225x275/C001059.jpg"
+  },
+  "C001080": {
+   "file": "/portraits/C001080.webp",
+   "source": "https://unitedstates.github.io/images/congress/225x275/C001080.jpg"
+  },
+  "C001097": {
+   "file": "/portraits/C001097.webp",
+   "source": "https://unitedstates.github.io/images/congress/225x275/C001097.jpg"
+  },
+  "C001110": {
+   "file": "/portraits/C001110.webp",
+   "source": "https://unitedstates.github.io/images/congress/225x275/C001110.jpg"
+  },
+  "C001112": {
+   "file": "/portraits/C001112.webp",
+   "source": "https://unitedstates.github.io/images/congress/225x275/C001112.jpg"
+  },
+  "C001123": {
+   "file": "/portraits/C001123.webp",
+   "source": "https://unitedstates.github.io/images/congress/225x275/C001123.jpg"
+  },
+  "D000623": {
+   "file": "/portraits/D000623.webp",
+   "source": "https://unitedstates.github.io/images/congress/225x275/D000623.jpg"
+  },
+  "D000633": {
+   "file": "/portraits/D000633.webp",
+   "source": "https://unitedstates.github.io/images/congress/225x275/D000633.jpg"
+  },
+  "E000215": {
+   "file": "/portraits/E000215.webp",
+   "source": "https://unitedstates.github.io/images/congress/225x275/E000215.jpg"
+  },
+  "F000480": {
+   "file": "/portraits/F000480.webp",
+   "source": "https://unitedstates.github.io/images/congress/225x275/F000480.jpg"
+  },
+  "F000483": {
+   "file": "/portraits/F000483.webp",
+   "source": "https://unitedstates.github.io/images/congress/225x275/F000483.jpg"
+  },
+  "G000061": {
+   "file": "/portraits/G000061.webp",
+   "source": "https://unitedstates.github.io/images/congress/225x275/G000061.jpg"
+  },
+  "G000559": {
+   "file": "/portraits/G000559.webp",
+   "source": "https://unitedstates.github.io/images/congress/225x275/G000559.jpg"
+  },
+  "G000585": {
+   "file": "/portraits/G000585.webp",
+   "source": "https://unitedstates.github.io/images/congress/225x275/G000585.jpg"
+  },
+  "G000598": {
+   "file": "/portraits/G000598.webp",
+   "source": "https://unitedstates.github.io/images/congress/225x275/G000598.jpg"
+  },
+  "G000605": {
+   "file": "/portraits/G000605.webp",
+   "source": "https://unitedstates.github.io/images/congress/225x275/G000605.jpg"
+  },
+  "H001068": {
+   "file": "/portraits/H001068.webp",
+   "source": "https://unitedstates.github.io/images/congress/225x275/H001068.jpg"
+  },
+  "H001090": {
+   "file": "/portraits/H001090.webp",
+   "source": "https://unitedstates.github.io/images/congress/225x275/H001090.jpg"
+  },
+  "I000056": {
+   "file": "/portraits/I000056.webp",
+   "source": "https://unitedstates.github.io/images/congress/225x275/I000056.jpg"
+  },
+  "J000305": {
+   "file": "/portraits/J000305.webp",
+   "source": "https://unitedstates.github.io/images/congress/225x275/J000305.jpg"
+  },
+  "K000389": {
+   "file": "/portraits/K000389.webp",
+   "source": "https://unitedstates.github.io/images/congress/225x275/K000389.jpg"
+  },
+  "K000397": {
+   "file": "/portraits/K000397.webp",
+   "source": "https://unitedstates.github.io/images/congress/225x275/K000397.jpg"
+  },
+  "K000400": {
+   "file": "/portraits/K000400.webp",
+   "source": "https://unitedstates.github.io/images/congress/225x275/K000400.jpg"
+  },
+  "K000401": {
+   "file": "/portraits/K000401.webp",
+   "source": "https://unitedstates.github.io/images/congress/225x275/K000401.jpg"
+  },
+  "L000397": {
+   "file": "/portraits/L000397.webp",
+   "source": "https://unitedstates.github.io/images/congress/225x275/L000397.jpg"
+  },
+  "L000551": {
+   "file": "/portraits/L000551.webp",
+   "source": "https://unitedstates.github.io/images/congress/225x275/L000551.jpg"
+  },
+  "L000578": {
+   "file": "/portraits/L000578.webp",
+   "source": "https://unitedstates.github.io/images/congress/225x275/L000578.jpg"
+  },
+  "L000579": {
+   "file": "/portraits/L000579.webp",
+   "source": "https://unitedstates.github.io/images/congress/225x275/L000579.jpg"
+  },
+  "L000582": {
+   "file": "/portraits/L000582.webp",
+   "source": "https://unitedstates.github.io/images/congress/225x275/L000582.jpg"
+  },
+  "L000593": {
+   "file": "/portraits/L000593.webp",
+   "source": "https://unitedstates.github.io/images/congress/225x275/L000593.jpg"
+  },
+  "L000607": {
+   "file": "/portraits/L000607.webp",
+   "source": "https://unitedstates.github.io/images/congress/225x275/L000607.jpg"
+  },
+  "M001163": {
+   "file": "/portraits/M001163.webp",
+   "source": "https://unitedstates.github.io/images/congress/225x275/M001163.jpg"
+  },
+  "M001166": {
+   "file": "/portraits/M001166.webp",
+   "source": "https://unitedstates.github.io/images/congress/225x275/M001166.jpg"
+  },
+  "M001177": {
+   "file": "/portraits/M001177.webp",
+   "source": "https://unitedstates.github.io/images/congress/225x275/M001177.jpg"
+  },
+  "M001225": {
+   "file": "/portraits/M001225.webp",
+   "source": "https://unitedstates.github.io/images/congress/225x275/M001225.jpg"
+  },
+  "M001241": {
+   "file": "/portraits/M001241.webp",
+   "source": "https://unitedstates.github.io/images/congress/225x275/M001241.jpg"
+  },
+  "N000179": {
+   "file": "/portraits/N000179.webp",
+   "source": "https://unitedstates.github.io/images/congress/225x275/N000179.jpg"
+  },
+  "O000019": {
+   "file": "/portraits/O000019.webp",
+   "source": "https://unitedstates.github.io/images/congress/225x275/O000019.jpg"
+  },
+  "P000197": {
+   "file": "/portraits/P000197.webp",
+   "source": "https://unitedstates.github.io/images/congress/225x275/P000197.jpg"
+  },
+  "P000608": {
+   "file": "/portraits/P000608.webp",
+   "source": "https://unitedstates.github.io/images/congress/225x275/P000608.jpg"
+  },
+  "P000613": {
+   "file": "/portraits/P000613.webp",
+   "source": "https://unitedstates.github.io/images/congress/225x275/P000613.jpg"
+  },
+  "R000486": {
+   "file": "/portraits/R000486.webp",
+   "source": "https://unitedstates.github.io/images/congress/225x275/R000486.jpg"
+  },
+  "R000599": {
+   "file": "/portraits/R000599.webp",
+   "source": "https://unitedstates.github.io/images/congress/225x275/R000599.jpg"
+  },
+  "R000620": {
+   "file": "/portraits/R000620.webp",
+   "source": "https://unitedstates.github.io/images/congress/225x275/R000620.jpg"
+  },
+  "S000344": {
+   "file": "/portraits/S000344.webp",
+   "source": "https://unitedstates.github.io/images/congress/225x275/S000344.jpg"
+  },
+  "S001135": {
+   "file": "/portraits/S001135.webp",
+   "source": "https://unitedstates.github.io/images/congress/225x275/S001135.jpg"
+  },
+  "S001150": {
+   "file": "/portraits/S001150.webp",
+   "source": "https://unitedstates.github.io/images/congress/225x275/S001150.jpg"
+  },
+  "S001153": {
+   "file": "/portraits/S001153.webp",
+   "source": "https://unitedstates.github.io/images/congress/225x275/S001153.jpg"
+  },
+  "S001156": {
+   "file": "/portraits/S001156.webp",
+   "source": "https://unitedstates.github.io/images/congress/225x275/S001156.jpg"
+  },
+  "S001175": {
+   "file": "/portraits/S001175.webp",
+   "source": "https://unitedstates.github.io/images/congress/225x275/S001175.jpg"
+  },
+  "S001193": {
+   "file": "/portraits/S001193.webp",
+   "source": "https://unitedstates.github.io/images/congress/225x275/S001193.jpg"
+  },
+  "S001231": {
+   "file": "/portraits/S001231.webp",
+   "source": "https://unitedstates.github.io/images/congress/225x275/S001231.jpg"
+  },
+  "T000460": {
+   "file": "/portraits/T000460.webp",
+   "source": "https://unitedstates.github.io/images/congress/225x275/T000460.jpg"
+  },
+  "T000472": {
+   "file": "/portraits/T000472.webp",
+   "source": "https://unitedstates.github.io/images/congress/225x275/T000472.jpg"
+  },
+  "T000474": {
+   "file": "/portraits/T000474.webp",
+   "source": "https://unitedstates.github.io/images/congress/225x275/T000474.jpg"
+  },
+  "T000491": {
+   "file": "/portraits/T000491.webp",
+   "source": "https://unitedstates.github.io/images/congress/225x275/T000491.jpg"
+  },
+  "V000129": {
+   "file": "/portraits/V000129.webp",
+   "source": "https://unitedstates.github.io/images/congress/225x275/V000129.jpg"
+  },
+  "V000130": {
+   "file": "/portraits/V000130.webp",
+   "source": "https://unitedstates.github.io/images/congress/225x275/V000130.jpg"
+  },
+  "W000187": {
+   "file": "/portraits/W000187.webp",
+   "source": "https://unitedstates.github.io/images/congress/225x275/W000187.jpg"
+  },
+  "W000830": {
+   "file": "/portraits/W000830.webp",
+   "source": "https://unitedstates.github.io/images/congress/225x275/W000830.jpg"
+  },
+  "W000832": {
+   "file": "/portraits/W000832.webp",
+   "source": "https://clerk.house.gov/images/members/W000832.jpg"
+  },
+  "ad-1": {
+   "file": "/portraits/ad-1.webp",
+   "source": "https://webapi.assembly.ca.gov/district-media/assets/members/assembly_member_01.jpg"
+  },
+  "ad-10": {
+   "file": "/portraits/ad-10.webp",
+   "source": "https://webapi.assembly.ca.gov/district-media/assets/members/assembly_member_10.jpg"
+  },
+  "ad-11": {
+   "file": "/portraits/ad-11.webp",
+   "source": "https://webapi.assembly.ca.gov/district-media/assets/members/assembly_member_11.jpg"
+  },
+  "ad-12": {
+   "file": "/portraits/ad-12.webp",
+   "source": "https://webapi.assembly.ca.gov/district-media/assets/members/assembly_member_12.jpg"
+  },
+  "ad-13": {
+   "file": "/portraits/ad-13.webp",
+   "source": "https://webapi.assembly.ca.gov/district-media/assets/members/assembly_member_13.jpg"
+  },
+  "ad-14": {
+   "file": "/portraits/ad-14.webp",
+   "source": "https://webapi.assembly.ca.gov/district-media/assets/members/assembly_member_14.jpg"
+  },
+  "ad-15": {
+   "file": "/portraits/ad-15.webp",
+   "source": "https://webapi.assembly.ca.gov/district-media/assets/members/assembly_member_15.jpg"
+  },
+  "ad-16": {
+   "file": "/portraits/ad-16.webp",
+   "source": "https://webapi.assembly.ca.gov/district-media/assets/members/assembly_member_16.jpg"
+  },
+  "ad-17": {
+   "file": "/portraits/ad-17.webp",
+   "source": "https://webapi.assembly.ca.gov/district-media/assets/members/assembly_member_17.jpg"
+  },
+  "ad-18": {
+   "file": "/portraits/ad-18.webp",
+   "source": "https://webapi.assembly.ca.gov/district-media/assets/members/assembly_member_18.jpg"
+  },
+  "ad-19": {
+   "file": "/portraits/ad-19.webp",
+   "source": "https://webapi.assembly.ca.gov/district-media/assets/members/assembly_member_19.jpg"
+  },
+  "ad-2": {
+   "file": "/portraits/ad-2.webp",
+   "source": "https://webapi.assembly.ca.gov/district-media/assets/members/assembly_member_02.jpg"
+  },
+  "ad-20": {
+   "file": "/portraits/ad-20.webp",
+   "source": "https://webapi.assembly.ca.gov/district-media/assets/members/assembly_member_20.jpg"
+  },
+  "ad-21": {
+   "file": "/portraits/ad-21.webp",
+   "source": "https://webapi.assembly.ca.gov/district-media/assets/members/assembly_member_21.jpg"
+  },
+  "ad-22": {
+   "file": "/portraits/ad-22.webp",
+   "source": "https://webapi.assembly.ca.gov/district-media/assets/members/assembly_member_22.jpg"
+  },
+  "ad-23": {
+   "file": "/portraits/ad-23.webp",
+   "source": "https://webapi.assembly.ca.gov/district-media/assets/members/assembly_member_23.jpg"
+  },
+  "ad-24": {
+   "file": "/portraits/ad-24.webp",
+   "source": "https://webapi.assembly.ca.gov/district-media/assets/members/assembly_member_24.jpg"
+  },
+  "ad-25": {
+   "file": "/portraits/ad-25.webp",
+   "source": "https://webapi.assembly.ca.gov/district-media/assets/members/assembly_member_25.jpg"
+  },
+  "ad-26": {
+   "file": "/portraits/ad-26.webp",
+   "source": "https://webapi.assembly.ca.gov/district-media/assets/members/assembly_member_26.jpg"
+  },
+  "ad-27": {
+   "file": "/portraits/ad-27.webp",
+   "source": "https://webapi.assembly.ca.gov/district-media/assets/members/assembly_member_27.jpg"
+  },
+  "ad-28": {
+   "file": "/portraits/ad-28.webp",
+   "source": "https://webapi.assembly.ca.gov/district-media/assets/members/assembly_member_28.jpg"
+  },
+  "ad-29": {
+   "file": "/portraits/ad-29.webp",
+   "source": "https://webapi.assembly.ca.gov/district-media/assets/members/assembly_member_29.jpg"
+  },
+  "ad-3": {
+   "file": "/portraits/ad-3.webp",
+   "source": "https://webapi.assembly.ca.gov/district-media/assets/members/assembly_member_03.jpg"
+  },
+  "ad-30": {
+   "file": "/portraits/ad-30.webp",
+   "source": "https://webapi.assembly.ca.gov/district-media/assets/members/assembly_member_30.jpg"
+  },
+  "ad-31": {
+   "file": "/portraits/ad-31.webp",
+   "source": "https://webapi.assembly.ca.gov/district-media/assets/members/assembly_member_31.jpg"
+  },
+  "ad-33": {
+   "file": "/portraits/ad-33.webp",
+   "source": "https://webapi.assembly.ca.gov/district-media/assets/members/assembly_member_33.jpg"
+  },
+  "ad-34": {
+   "file": "/portraits/ad-34.webp",
+   "source": "https://webapi.assembly.ca.gov/district-media/assets/members/assembly_member_34.jpg"
+  },
+  "ad-35": {
+   "file": "/portraits/ad-35.webp",
+   "source": "https://webapi.assembly.ca.gov/district-media/assets/members/assembly_member_35.jpg"
+  },
+  "ad-36": {
+   "file": "/portraits/ad-36.webp",
+   "source": "https://webapi.assembly.ca.gov/district-media/assets/members/assembly_member_36.jpg"
+  },
+  "ad-37": {
+   "file": "/portraits/ad-37.webp",
+   "source": "https://webapi.assembly.ca.gov/district-media/assets/members/assembly_member_37.jpg"
+  },
+  "ad-38": {
+   "file": "/portraits/ad-38.webp",
+   "source": "https://webapi.assembly.ca.gov/district-media/assets/members/assembly_member_38.jpg"
+  },
+  "ad-39": {
+   "file": "/portraits/ad-39.webp",
+   "source": "https://webapi.assembly.ca.gov/district-media/assets/members/assembly_member_39.jpg"
+  },
+  "ad-4": {
+   "file": "/portraits/ad-4.webp",
+   "source": "https://webapi.assembly.ca.gov/district-media/assets/members/assembly_member_04.jpg"
+  },
+  "ad-40": {
+   "file": "/portraits/ad-40.webp",
+   "source": "https://webapi.assembly.ca.gov/district-media/assets/members/assembly_member_40.jpg"
+  },
+  "ad-41": {
+   "file": "/portraits/ad-41.webp",
+   "source": "https://webapi.assembly.ca.gov/district-media/assets/members/assembly_member_41.jpg"
+  },
+  "ad-42": {
+   "file": "/portraits/ad-42.webp",
+   "source": "https://webapi.assembly.ca.gov/district-media/assets/members/assembly_member_42.jpg"
+  },
+  "ad-43": {
+   "file": "/portraits/ad-43.webp",
+   "source": "https://webapi.assembly.ca.gov/district-media/assets/members/assembly_member_43.jpg"
+  },
+  "ad-44": {
+   "file": "/portraits/ad-44.webp",
+   "source": "https://webapi.assembly.ca.gov/district-media/assets/members/assembly_member_44.jpg"
+  },
+  "ad-45": {
+   "file": "/portraits/ad-45.webp",
+   "source": "https://webapi.assembly.ca.gov/district-media/assets/members/assembly_member_45.jpg"
+  },
+  "ad-46": {
+   "file": "/portraits/ad-46.webp",
+   "source": "https://webapi.assembly.ca.gov/district-media/assets/members/assembly_member_46.jpg"
+  },
+  "ad-47": {
+   "file": "/portraits/ad-47.webp",
+   "source": "https://webapi.assembly.ca.gov/district-media/assets/members/assembly_member_47.jpg"
+  },
+  "ad-48": {
+   "file": "/portraits/ad-48.webp",
+   "source": "https://webapi.assembly.ca.gov/district-media/assets/members/assembly_member_48.jpg"
+  },
+  "ad-49": {
+   "file": "/portraits/ad-49.webp",
+   "source": "https://webapi.assembly.ca.gov/district-media/assets/members/assembly_member_49.jpg"
+  },
+  "ad-5": {
+   "file": "/portraits/ad-5.webp",
+   "source": "https://webapi.assembly.ca.gov/district-media/assets/members/assembly_member_05.jpg"
+  },
+  "ad-50": {
+   "file": "/portraits/ad-50.webp",
+   "source": "https://webapi.assembly.ca.gov/district-media/assets/members/assembly_member_50.jpg"
+  },
+  "ad-51": {
+   "file": "/portraits/ad-51.webp",
+   "source": "https://webapi.assembly.ca.gov/district-media/assets/members/assembly_member_51.jpg"
+  },
+  "ad-52": {
+   "file": "/portraits/ad-52.webp",
+   "source": "https://webapi.assembly.ca.gov/district-media/assets/members/assembly_member_52.jpg"
+  },
+  "ad-53": {
+   "file": "/portraits/ad-53.webp",
+   "source": "https://webapi.assembly.ca.gov/district-media/assets/members/assembly_member_53.jpg"
+  },
+  "ad-54": {
+   "file": "/portraits/ad-54.webp",
+   "source": "https://webapi.assembly.ca.gov/district-media/assets/members/assembly_member_54.jpg"
+  },
+  "ad-55": {
+   "file": "/portraits/ad-55.webp",
+   "source": "https://webapi.assembly.ca.gov/district-media/assets/members/assembly_member_55.jpg"
+  },
+  "ad-56": {
+   "file": "/portraits/ad-56.webp",
+   "source": "https://webapi.assembly.ca.gov/district-media/assets/members/assembly_member_56.jpg"
+  },
+  "ad-57": {
+   "file": "/portraits/ad-57.webp",
+   "source": "https://webapi.assembly.ca.gov/district-media/assets/members/assembly_member_57.jpg"
+  },
+  "ad-58": {
+   "file": "/portraits/ad-58.webp",
+   "source": "https://webapi.assembly.ca.gov/district-media/assets/members/assembly_member_58.jpg"
+  },
+  "ad-59": {
+   "file": "/portraits/ad-59.webp",
+   "source": "https://webapi.assembly.ca.gov/district-media/assets/members/assembly_member_59.jpg"
+  },
+  "ad-6": {
+   "file": "/portraits/ad-6.webp",
+   "source": "https://webapi.assembly.ca.gov/district-media/assets/members/assembly_member_06.jpg"
+  },
+  "ad-60": {
+   "file": "/portraits/ad-60.webp",
+   "source": "https://webapi.assembly.ca.gov/district-media/assets/members/assembly_member_60.jpg"
+  },
+  "ad-61": {
+   "file": "/portraits/ad-61.webp",
+   "source": "https://webapi.assembly.ca.gov/district-media/assets/members/assembly_member_61.jpg"
+  },
+  "ad-62": {
+   "file": "/portraits/ad-62.webp",
+   "source": "https://webapi.assembly.ca.gov/district-media/assets/members/assembly_member_62.jpg"
+  },
+  "ad-63": {
+   "file": "/portraits/ad-63.webp",
+   "source": "https://webapi.assembly.ca.gov/district-media/assets/members/assembly_member_63.jpg"
+  },
+  "ad-64": {
+   "file": "/portraits/ad-64.webp",
+   "source": "https://webapi.assembly.ca.gov/district-media/assets/members/assembly_member_64.jpg"
+  },
+  "ad-65": {
+   "file": "/portraits/ad-65.webp",
+   "source": "https://webapi.assembly.ca.gov/district-media/assets/members/assembly_member_65.jpg"
+  },
+  "ad-66": {
+   "file": "/portraits/ad-66.webp",
+   "source": "https://webapi.assembly.ca.gov/district-media/assets/members/assembly_member_66.jpg"
+  },
+  "ad-67": {
+   "file": "/portraits/ad-67.webp",
+   "source": "https://webapi.assembly.ca.gov/district-media/assets/members/assembly_member_67.jpg"
+  },
+  "ad-68": {
+   "file": "/portraits/ad-68.webp",
+   "source": "https://webapi.assembly.ca.gov/district-media/assets/members/assembly_member_68.jpg"
+  },
+  "ad-69": {
+   "file": "/portraits/ad-69.webp",
+   "source": "https://webapi.assembly.ca.gov/district-media/assets/members/assembly_member_69.jpg"
+  },
+  "ad-7": {
+   "file": "/portraits/ad-7.webp",
+   "source": "https://webapi.assembly.ca.gov/district-media/assets/members/assembly_member_07.jpg"
+  },
+  "ad-70": {
+   "file": "/portraits/ad-70.webp",
+   "source": "https://webapi.assembly.ca.gov/district-media/assets/members/assembly_member_70.jpg"
+  },
+  "ad-71": {
+   "file": "/portraits/ad-71.webp",
+   "source": "https://webapi.assembly.ca.gov/district-media/assets/members/assembly_member_71.jpg"
+  },
+  "ad-72": {
+   "file": "/portraits/ad-72.webp",
+   "source": "https://webapi.assembly.ca.gov/district-media/assets/members/assembly_member_72.jpg"
+  },
+  "ad-73": {
+   "file": "/portraits/ad-73.webp",
+   "source": "https://webapi.assembly.ca.gov/district-media/assets/members/assembly_member_73.jpg"
+  },
+  "ad-74": {
+   "file": "/portraits/ad-74.webp",
+   "source": "https://webapi.assembly.ca.gov/district-media/assets/members/assembly_member_74.jpg"
+  },
+  "ad-75": {
+   "file": "/portraits/ad-75.webp",
+   "source": "https://webapi.assembly.ca.gov/district-media/assets/members/assembly_member_75.jpg"
+  },
+  "ad-76": {
+   "file": "/portraits/ad-76.webp",
+   "source": "https://webapi.assembly.ca.gov/district-media/assets/members/assembly_member_76.jpg"
+  },
+  "ad-77": {
+   "file": "/portraits/ad-77.webp",
+   "source": "https://webapi.assembly.ca.gov/district-media/assets/members/assembly_member_77.jpg"
+  },
+  "ad-78": {
+   "file": "/portraits/ad-78.webp",
+   "source": "https://webapi.assembly.ca.gov/district-media/assets/members/assembly_member_78.jpg"
+  },
+  "ad-79": {
+   "file": "/portraits/ad-79.webp",
+   "source": "https://webapi.assembly.ca.gov/district-media/assets/members/assembly_member_79.jpg"
+  },
+  "ad-8": {
+   "file": "/portraits/ad-8.webp",
+   "source": "https://webapi.assembly.ca.gov/district-media/assets/members/assembly_member_08.jpg"
+  },
+  "ad-80": {
+   "file": "/portraits/ad-80.webp",
+   "source": "https://webapi.assembly.ca.gov/district-media/assets/members/assembly_member_80.jpg"
+  },
+  "ad-9": {
+   "file": "/portraits/ad-9.webp",
+   "source": "https://webapi.assembly.ca.gov/district-media/assets/members/assembly_member_09.jpg"
+  },
+  "sd-1": {
+   "file": "/portraits/sd-1.webp",
+   "source": "https://www.senate.ca.gov/sites/senate.ca.gov/files/styles/large/public/media/Senator%2520Megan%2520Dahle%2520Headshot_3.jpg?itok=mLTm4YFv"
+  },
+  "sd-10": {
+   "file": "/portraits/sd-10.webp",
+   "source": "https://www.senate.ca.gov/sites/senate.ca.gov/files/styles/large/public/media/Scott%2520Sakakihara%2520sd10_official_headshot_0.jpg?itok=CGvsjCoh"
+  },
+  "sd-11": {
+   "file": "/portraits/sd-11.webp",
+   "source": "https://www.senate.ca.gov/sites/senate.ca.gov/files/styles/large/public/media/WIENER%252C%2520SCOTT%2520%2528D-11%2529_11.jpg?itok=NhIIgfUp"
+  },
+  "sd-12": {
+   "file": "/portraits/sd-12.webp",
+   "source": "https://www.senate.ca.gov/sites/senate.ca.gov/files/styles/large/public/media/Nathan%2520Magsig%2520SD12%2520headshot%2520-%2520adjust_0.png?itok=JoCOlkQE"
+  },
+  "sd-13": {
+   "file": "/portraits/sd-13.webp",
+   "source": "https://www.senate.ca.gov/sites/senate.ca.gov/files/styles/large/public/media/BECKER%252C%2520JOSH%2520%2528D-13%2529_9.jpg?itok=eoT3Ccq9"
+  },
+  "sd-14": {
+   "file": "/portraits/sd-14.webp",
+   "source": "https://www.senate.ca.gov/sites/senate.ca.gov/files/styles/large/public/media/Esmeralda%2520Z.%2520Soria%2520sd14_official_headshot_0.jpg?itok=f_cZGpHX"
+  },
+  "sd-15": {
+   "file": "/portraits/sd-15.webp",
+   "source": "https://www.senate.ca.gov/sites/senate.ca.gov/files/styles/large/public/media/CORTESE%252C%2520DAVE%2520%2528D-15%2529_8.jpg?itok=1nf4O22Y"
+  },
+  "sd-16": {
+   "file": "/portraits/sd-16.webp",
+   "source": "https://www.senate.ca.gov/sites/senate.ca.gov/files/styles/large/public/media/HURTADO%252C%2520MELISSA%2520%2528D-16%2529_8.jpg?itok=9uSzvPQN"
+  },
+  "sd-17": {
+   "file": "/portraits/sd-17.webp",
+   "source": "https://www.senate.ca.gov/sites/senate.ca.gov/files/styles/large/public/media/LAIRD%252C%2520JOHN%2520%2528D-17%2529_8.jpg?itok=bUU4Vw33"
+  },
+  "sd-18": {
+   "file": "/portraits/sd-18.webp",
+   "source": "https://www.senate.ca.gov/sites/senate.ca.gov/files/styles/large/public/media/PADILLA%252C%2520STEVE%2520%2528D-18%2529_11.jpg?itok=QyIXCfQz"
+  },
+  "sd-19": {
+   "file": "/portraits/sd-19.webp",
+   "source": "https://www.senate.ca.gov/sites/senate.ca.gov/files/styles/large/public/media/2025%2520Ochoa%2520Bogh%2520headshot_1_2.jpg?itok=WfGxowg-"
+  },
+  "sd-2": {
+   "file": "/portraits/sd-2.webp",
+   "source": "https://www.senate.ca.gov/sites/senate.ca.gov/files/styles/large/public/media/Damon%2520Connolly%2520sd02_official-headshot_0.jpg?itok=UsylwbfW"
+  },
+  "sd-20": {
+   "file": "/portraits/sd-20.webp",
+   "source": "https://www.senate.ca.gov/sites/senate.ca.gov/files/styles/large/public/media/MENJIVAR%252C%2520CAROLINE%2520%2528D-20%2529_9.jpg?itok=5ubcBrUm"
+  },
+  "sd-21": {
+   "file": "/portraits/sd-21.webp",
+   "source": "https://www.senate.ca.gov/sites/senate.ca.gov/files/styles/large/public/media/sd21_limon_2.jpg?itok=CHRF0_y0"
+  },
+  "sd-22": {
+   "file": "/portraits/sd-22.webp",
+   "source": "https://www.senate.ca.gov/sites/senate.ca.gov/files/styles/large/public/media/RUBIO%252C%2520SUSAN%2520%2528D-22%2529_9.jpg?itok=UznSYHYz"
+  },
+  "sd-23": {
+   "file": "/portraits/sd-23.webp",
+   "source": "https://www.senate.ca.gov/sites/senate.ca.gov/files/styles/large/public/media/Valladares%2520Headshot%2520update_3.JPG?itok=zsp8h6MX"
+  },
+  "sd-24": {
+   "file": "/portraits/sd-24.webp",
+   "source": "https://www.senate.ca.gov/sites/senate.ca.gov/files/styles/large/public/media/Brian%2520Goldsmith%2520sd24_official_headshot_0.jpg?itok=Sqwo3T0w"
+  },
+  "sd-25": {
+   "file": "/portraits/sd-25.webp",
+   "source": "https://www.senate.ca.gov/sites/senate.ca.gov/files/styles/large/public/media/Senator%2520Perez_4.jpg?itok=hqFrkqAj"
+  },
+  "sd-26": {
+   "file": "/portraits/sd-26.webp",
+   "source": "https://www.senate.ca.gov/sites/senate.ca.gov/files/styles/large/public/media/Sara%2520Hernandez%2520sd26_official_headshot_0.jpg?itok=blCJGbI8"
+  },
+  "sd-27": {
+   "file": "/portraits/sd-27.webp",
+   "source": "https://www.senate.ca.gov/sites/senate.ca.gov/files/styles/large/public/media/STERN%252C%2520HENRY%2520%2528D-27%2529_10.jpg?itok=T1JGutFB"
+  },
+  "sd-28": {
+   "file": "/portraits/sd-28.webp",
+   "source": "https://www.senate.ca.gov/sites/senate.ca.gov/files/styles/large/public/media/Smallwood-Cuevas_Headshot_08-12-26-LH-1-1_1.png?itok=yGUbIYLf"
+  },
+  "sd-29": {
+   "file": "/portraits/sd-29.webp",
+   "source": "https://www.senate.ca.gov/sites/senate.ca.gov/files/styles/large/public/media/Portrait%2520Reyes%25201_4.jpg?itok=F5HoTic1"
+  },
+  "sd-3": {
+   "file": "/portraits/sd-3.webp",
+   "source": "https://www.senate.ca.gov/sites/senate.ca.gov/files/styles/large/public/media/Portrait%2520Cabaldon%2520Portrait_3.jpg?itok=awF0nwOs"
+  },
+  "sd-30": {
+   "file": "/portraits/sd-30.webp",
+   "source": "https://www.senate.ca.gov/sites/senate.ca.gov/files/styles/large/public/media/ARCHULETA%252C%2520BOB%2520%2528D-30%2529_9.jpg?itok=2rIdw6ny"
+  },
+  "sd-31": {
+   "file": "/portraits/sd-31.webp",
+   "source": "https://www.senate.ca.gov/sites/senate.ca.gov/files/styles/large/public/media/Portrait%2520Cervantes_4.jpg?itok=N0QXP46-"
+  },
+  "sd-32": {
+   "file": "/portraits/sd-32.webp",
+   "source": "https://www.senate.ca.gov/sites/senate.ca.gov/files/styles/large/public/media/SEYARTO%252C%2520KELLY%2520%2528R-32%2529_7.jpg?itok=mM1mLXkn"
+  },
+  "sd-33": {
+   "file": "/portraits/sd-33.webp",
+   "source": "https://www.senate.ca.gov/sites/senate.ca.gov/files/styles/large/public/media/GONZALEZ%252C%2520LENA%2520%2528D-33%2529_11.jpg?itok=tkzXH639"
+  },
+  "sd-34": {
+   "file": "/portraits/sd-34.webp",
+   "source": "https://www.senate.ca.gov/sites/senate.ca.gov/files/styles/large/public/media/Avelino%2520Valencia%2520sd34_headshot_0.jpeg?itok=1Fswc2k6"
+  },
+  "sd-35": {
+   "file": "/portraits/sd-35.webp",
+   "source": "https://www.senate.ca.gov/sites/senate.ca.gov/files/styles/large/public/media/Portrait%2520Richardson_3.jpg?itok=L2MTot6T"
+  },
+  "sd-36": {
+   "file": "/portraits/sd-36.webp",
+   "source": "https://www.senate.ca.gov/sites/senate.ca.gov/files/styles/large/public/media/Chris%2520Duncan%2520sd36_official_headshot_0.jpg?itok=KFkxuN67"
+  },
+  "sd-37": {
+   "file": "/portraits/sd-37.webp",
+   "source": "https://www.senate.ca.gov/sites/senate.ca.gov/files/styles/large/public/media/2016%2520New%2520Member%2520Headshots%2520Choi-268_5.jpg?itok=8xNijuoa"
+  },
+  "sd-38": {
+   "file": "/portraits/sd-38.webp",
+   "source": "https://www.senate.ca.gov/sites/senate.ca.gov/files/styles/large/public/media/BLAKESPEAR%252C%2520CATHERINE%2520%2528D%2520-38%2529_11.jpg?itok=Tx2Dj3wX"
+  },
+  "sd-39": {
+   "file": "/portraits/sd-39.webp",
+   "source": "https://www.senate.ca.gov/sites/senate.ca.gov/files/styles/large/public/media/Portrait%2520Weber_5.jpg?itok=WroZOWmv"
+  },
+  "sd-4": {
+   "file": "/portraits/sd-4.webp",
+   "source": "https://www.senate.ca.gov/sites/senate.ca.gov/files/styles/large/public/media/Alexandra%2520Duarte%2520SD04%2520headshot%2520-%2520adjust_0.png?itok=1z_6KvhD"
+  },
+  "sd-40": {
+   "file": "/portraits/sd-40.webp",
+   "source": "https://www.senate.ca.gov/sites/senate.ca.gov/files/styles/large/public/media/Mara%2520Elliott%2520sd40_official_headshot_0.jpg?itok=km-q4qn5"
+  },
+  "sd-5": {
+   "file": "/portraits/sd-5.webp",
+   "source": "https://www.senate.ca.gov/sites/senate.ca.gov/files/styles/large/public/media/McNerney%2520new%2520headshot%25203_0_3.jpg?itok=jKavUHBZ"
+  },
+  "sd-6": {
+   "file": "/portraits/sd-6.webp",
+   "source": "https://www.senate.ca.gov/sites/senate.ca.gov/files/styles/large/public/media/Niello%252C%2520Roger%2520%2528R-6%2529_9.jpg?itok=xaiz1sKI"
+  },
+  "sd-7": {
+   "file": "/portraits/sd-7.webp",
+   "source": "https://www.senate.ca.gov/sites/senate.ca.gov/files/styles/large/public/media/Portrait%2520Arreguin%2520Portrait_3.jpg?itok=dCCBla5f"
+  },
+  "sd-8": {
+   "file": "/portraits/sd-8.webp",
+   "source": "https://www.senate.ca.gov/sites/senate.ca.gov/files/styles/large/public/media/ASHBY%252C%2520ANGELIQUE%2520%2528D-08%2529_11.jpg?itok=6SWS41ZJ"
+  },
+  "sd-9": {
+   "file": "/portraits/sd-9.webp",
+   "source": "https://www.senate.ca.gov/sites/senate.ca.gov/files/styles/large/public/media/Portrait%2520Grayson_4.jpg?itok=HjiTdtK_"
+  }
+ }
+}

@@ -85,6 +85,8 @@ export type Member = {
   status: "serving" | "elect" | "vacant";
   statusText: string | null;
   bioguide: string | null;
+  /** The official portrait's original URL; the site shows the copy in public/portraits/. */
+  photo: string | null;
 };
 
 export const data = projectsRaw as unknown as ProjectsFile;
