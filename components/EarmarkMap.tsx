@@ -29,6 +29,7 @@ const PADDING = { top: 24, bottom: 24, left: 24, right: 24 };
 // Design-system colors (mirrors styles/tokens.css; MapLibre needs literal values).
 export const MAP_COLORS = {
   text: "#16191f",
+  accent: "#1f5fcc",
   // --color-money-1 to 5, light to dark.
   money: ["#d9efdd", "#a3d6ae", "#62b47b", "#2f8a50", "#145c33"],
   // Districts with nothing placed (--color-page) and every district's outline.
@@ -46,14 +47,23 @@ const FILL: ExpressionSpecification = [
 const HOVER = ["boolean", ["feature-state", "hover"], false] as ExpressionSpecification;
 
 function layerIds(c: ChamberKey) {
-  return { fill: `${c}-fill`, line: `${c}-line`, lineNone: `${c}-line-none`, label: `${c}-label` };
+  return {
+    fill: `${c}-fill`,
+    line: `${c}-line`,
+    lineNone: `${c}-line-none`,
+    outlined: `${c}-outlined`,
+    label: `${c}-label`,
+  };
 }
+
+const NONE: string[] = [];
 
 export type MapPoint = { x: number; y: number };
 
 export function EarmarkMap({
   chamber,
   bins,
+  outlined = NONE,
   label,
   onHover,
   onSelect,
@@ -61,6 +71,8 @@ export function EarmarkMap({
   chamber: ChamberKey;
   /** District ID to its class: 0 to 4, or -1 for none placed. */
   bins: Record<string, number>;
+  /** Districts drawn with a thick accent outline (chosen or pinned). */
+  outlined?: string[];
   /** What the map shows, for screen readers. */
   label: string;
   /** A district under the pointer, or null when it leaves. */
@@ -161,6 +173,15 @@ export function EarmarkMap({
             paint: { "line-color": MAP_COLORS.text, "line-width": 1, "line-dasharray": [2, 2] },
           });
           m.addLayer({
+            id: ids.outlined,
+            type: "line",
+            source: SOURCE,
+            "source-layer": c,
+            layout: { visibility: "none", "line-join": "round" },
+            filter: ["==", ["get", "id"], ""],
+            paint: { "line-color": MAP_COLORS.accent, "line-width": 4 },
+          });
+          m.addLayer({
             id: ids.label,
             type: "symbol",
             source: SOURCE,
@@ -244,6 +265,17 @@ export function EarmarkMap({
     }
     map.setFilter(layerIds(chamber).lineNone, ["in", ["get", "id"], ["literal", none]]);
   }, [ready, chamber, bins]);
+
+  // Draw the chosen districts' accent outlines.
+  const outlinedKey = outlined.join(",");
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!ready || !map) return;
+    const ids = outlinedKey ? outlinedKey.split(",") : [];
+    for (const c of CHAMBERS) {
+      map.setFilter(layerIds(c).outlined, ["in", ["get", "id"], ["literal", ids]]);
+    }
+  }, [ready, outlinedKey]);
 
   return (
     <div className={styles.wrap} role="region" aria-label={label}>

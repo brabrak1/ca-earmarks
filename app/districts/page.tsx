@@ -1,27 +1,24 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ChamberTabs } from "@/components/ChamberTabs";
-import { EarmarkMap } from "@/components/EarmarkMap";
+import { DistrictsExplorer } from "@/components/DistrictsExplorer";
 import { RankTable } from "@/components/RankTable";
-import { CHAMBER_LABEL, CHAMBERS } from "@/lib/data";
-import { binOf, quantileBreaks } from "@/lib/bins";
+import { CHAMBERS, data, type ChamberKey } from "@/lib/data";
+import { formatDate } from "@/lib/format";
+import { mapDistricts } from "@/lib/map-rows";
 import { totalsByChamber } from "@/lib/stats";
-
-// Step 1 preview: Assembly districts by dollars per resident. The chamber and measure
-// switches, legend and tooltip come next.
-const preview = totalsByChamber.ad;
-const previewBreaks = quantileBreaks(preview.map((t) => t.perResident));
-const previewBins = Object.fromEntries(
-  preview.map((t) => [t.district.id, binOf(t.perResident, previewBreaks)]),
-);
 
 export const metadata: Metadata = {
   title: "Project dollars by district",
   description:
-    "Every California State Senate, Assembly and U.S. House district ranked by the state budget projects and federal earmarks placed in it.",
+    "A map of every California State Senate, Assembly and U.S. House district shaded by the state budget projects and federal earmarks placed in it, in total and per resident.",
 };
 
+const tables = Object.fromEntries(
+  CHAMBERS.map((c) => [c, <RankTable key={c} chamber={c} list={totalsByChamber[c]} />]),
+) as Record<ChamberKey, React.ReactNode>;
+
 export default function DistrictsPage() {
+  const fedYears = data.federal.years;
   return (
     <>
       <section className="card" aria-labelledby="districts-title">
@@ -31,37 +28,31 @@ export default function DistrictsPage() {
         </h1>
         <p className="lede">
           State budget projects and federal earmarks placed in each district, from the Budget Act
-          of 2017 and federal fiscal year 2022 on. A project in a city that spans several districts
-          is split by where the city&apos;s residents live. County-wide projects and projects that
-          name no place aren&apos;t counted. <Link href="/methodology">How projects are placed</Link>
+          of {data.state.firstYear} and federal fiscal year {fedYears[0]} on. A project in a city
+          that spans several districts is split by where the city&apos;s residents live.
+          County-wide projects and projects that name no place aren&apos;t counted.{" "}
+          <Link href="/methodology">How projects are placed</Link>
         </p>
       </section>
-      <section className="card" aria-label="Map">
-        <EarmarkMap
-          chamber="ad"
-          bins={previewBins}
-          label="Map of California Assembly districts shaded by project dollars per resident. The table below has the same figures."
-        />
-      </section>
-      <section className="card" aria-label="Rankings">
-        <ChamberTabs
-          tabs={CHAMBERS.map((c) => ({
-            key: c,
-            label: CHAMBER_LABEL[c],
-            panel: (
-              <>
-                {c === "ca" ? (
-                  <p className="small secondary lede">
-                    U.S. House districts show federal earmarks only: state projects are placed in
-                    Senate and Assembly districts.
-                  </p>
-                ) : null}
-                <RankTable chamber={c} list={totalsByChamber[c]} />
-              </>
-            ),
-          }))}
-        />
-      </section>
+      <DistrictsExplorer
+        rows={mapDistricts}
+        tables={tables}
+        source={
+          <>
+            <p>
+              Sources: state Budget Acts of {data.state.firstYear} to {data.state.lastYear}, as
+              amended through {formatDate(data.state.asOf)}; federal Community Project Funding
+              disclosure tables, fiscal years {fedYears[0]} to {fedYears[fedYears.length - 1]}, as
+              of {formatDate(data.federal.asOf)}. Residents: U.S. Census Bureau American Community
+              Survey 5-year estimates. Boundaries: U.S. Census Bureau, via District Pulse.
+            </p>
+            <p>
+              Dollars are each district&apos;s share of the projects placed in it, as in the
+              rankings. <Link href="/methodology#placing">How districts are credited</Link>
+            </p>
+          </>
+        }
+      />
     </>
   );
 }

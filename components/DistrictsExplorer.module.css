@@ -1,0 +1,138 @@
+.mapCard {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 32px;
+}
+
+/* The tab row carries a top margin for use under a heading; not needed here. */
+.controls [role="radiogroup"] {
+  margin-top: 8px;
+}
+
+.mapWrap {
+  position: relative;
+}
+
+.tip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  width: 280px;
+  padding: 16px;
+  border: var(--border);
+  border-radius: var(--radius);
+  background: var(--color-card);
+  pointer-events: none;
+}
+
+.tipHint {
+  margin-top: 8px;
+  font: var(--type-label-size) / var(--type-label-line) var(--font-body);
+  color: var(--color-text-secondary);
+}
+
+.factsTitle {
+  font: 600 var(--type-body-size) / var(--type-body-line) var(--font-heading);
+}
+
+.factsMember {
+  font: var(--type-small-size) / var(--type-small-line) var(--font-body);
+  color: var(--color-text-secondary);
+}
+
+.facts {
+  margin: 8px 0 0;
+  display: grid;
+  gap: 4px;
+  font: var(--type-small-size) / var(--type-small-line) var(--font-body);
+}
+
+.facts div {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 8px;
+}
+
+.facts dt {
+  color: var(--color-text-secondary);
+}
+
+.facts dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.chosen {
+  min-height: 24px;
+}
+
+.chosenBox {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px;
+  border: 2px solid var(--color-accent);
+  border-radius: var(--radius);
+}
+
+.chosenFacts {
+  min-width: 0;
+  flex: 1 1 280px;
+}
+
+.chosenActions {
+  display: flex;
+  gap: 8px;
+}
+
+.legend {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.keys {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  font: var(--type-small-size) / var(--type-small-line) var(--font-body);
+  font-variant-numeric: tabular-nums;
+}
+
+.key {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.swatch {
+  width: 24px;
+  height: 16px;
+  border-radius: var(--radius-small);
+  border: 1px solid var(--color-ca-line);
+}
+
+.swatchNone {
+  background: var(--color-page);
+  border: 1px dashed var(--color-text);
+}
+
+.note {
+  color: var(--color-text);
+}
+
+.source p + p {
+  margin-top: 4px;
+}

@@ -24,7 +24,8 @@
   background: var(--color-map-2);
 }
 
-.tab[aria-selected="true"] {
+.tab[aria-selected="true"],
+.tab[aria-checked="true"] {
   background: var(--color-accent);
   border-color: var(--color-accent);
   color: var(--color-card);
