@@ -19,3 +19,16 @@ export function joinNames(names: string[]): string {
   if (names.length <= 1) return names.join("");
   return `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
 }
+
+/** "$1.2 million", "$850,000", "$3.4 billion". */
+export function formatDollars(n: number): string {
+  if (n >= 1e9) return `$${(n / 1e9).toFixed(1).replace(/\.0$/, "")} billion`;
+  if (n >= 1e6) return `$${(n / 1e6).toFixed(n >= 1e8 ? 0 : 1).replace(/\.0$/, "")} million`;
+  return `$${Math.round(n).toLocaleString("en-US")}`;
+}
+
+/** Dollars per resident: "$4.20", "$38", "$1,250". */
+export function formatPerResident(n: number): string {
+  if (n > 0 && n < 100) return `$${n.toFixed(2).replace(/\.00$/, "")}`;
+  return `$${Math.round(n).toLocaleString("en-US")}`;
+}

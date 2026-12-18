@@ -1,6 +1,15 @@
 import { describe, expect, it } from "vitest";
 import { earmarks } from "./data";
-import { isPlaced, memberTotals, recipientKey, splitScale, totalsByChamber, total } from "./stats";
+import { binOf, quantileBreaks } from "./bins";
+import {
+  isPlaced,
+  memberTotals,
+  perResident,
+  recipientKey,
+  splitScale,
+  totalsByChamber,
+  total,
+} from "./stats";
 
 describe("district totals", () => {
   it("never count more than the placed dollars", () => {
@@ -37,5 +46,43 @@ describe("member totals", () => {
 describe("recipientKey", () => {
   it("merges small spelling differences", () => {
     expect(recipientKey("The City of Fresno,")).toBe(recipientKey("City of Fresno"));
+  });
+});
+
+describe("per resident", () => {
+  it("divides each district's share-weighted total by its residents", () => {
+    for (const c of ["sd", "ad", "ca"] as const) {
+      for (const t of totalsByChamber[c]) {
+        expect(t.population, t.district.id).toBeGreaterThan(0);
+        expect(t.perResident).toBeCloseTo(t.amount / t.population!, 6);
+      }
+    }
+  });
+
+  it("is null without a population", () => {
+    expect(perResident(1_000_000, null)).toBeNull();
+    expect(perResident(1_000_000, 0)).toBeNull();
+    expect(perResident(1_000_000, 500_000)).toBe(2);
+  });
+});
+
+describe("map bins", () => {
+  it("split the districts that got anything into five groups of about the same size", () => {
+    const values = totalsByChamber.ad.map((t) => t.perResident);
+    const breaks = quantileBreaks(values, 5);
+    expect(breaks).toHaveLength(4);
+    const counts = [0, 0, 0, 0, 0];
+    for (const v of values) {
+      const b = binOf(v, breaks);
+      if (b >= 0) counts[b] += 1;
+    }
+    const placed = values.filter((v) => (v ?? 0) > 0).length;
+    for (const n of counts) expect(n).toBeGreaterThan(placed / 5 - 4);
+  });
+
+  it("put zero and missing values in no bin", () => {
+    expect(binOf(0, [1, 2])).toBe(-1);
+    expect(binOf(null, [1, 2])).toBe(-1);
+    expect(binOf(5, [1, 2])).toBe(2);
   });
 });

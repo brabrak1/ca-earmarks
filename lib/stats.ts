@@ -2,6 +2,7 @@ import {
   CHAMBERS,
   districts,
   earmarks,
+  population,
   type ChamberKey,
   type District,
   type Earmark,
@@ -12,12 +13,8 @@ export function total(list: { amount: number }[]): number {
   return list.reduce((s, p) => s + p.amount, 0);
 }
 
-/** "$1.2 million", "$850,000", "$3.4 billion". */
-export function formatDollars(n: number): string {
-  if (n >= 1e9) return `$${(n / 1e9).toFixed(1).replace(/\.0$/, "")} billion`;
-  if (n >= 1e6) return `$${(n / 1e6).toFixed(n >= 1e8 ? 0 : 1).replace(/\.0$/, "")} million`;
-  return `$${Math.round(n).toLocaleString("en-US")}`;
-}
+// Kept in lib/format.ts so client components can use it without the data.
+export { formatDollars } from "./format";
 
 /** Budget Act of 2026 covers fiscal year 2026–27. */
 export function stateFiscalYear(year: number): string {
@@ -58,13 +55,30 @@ export type DistrictTotal = {
   count: number;
   stateAmount: number;
   federalAmount: number;
+  /** Residents (ACS 5-year estimate), or null if there's no estimate. */
+  population: number | null;
+  /** `amount` divided by `population`, or null without a population. */
+  perResident: number | null;
 };
+
+/** Dollars per resident, or null when the population is missing or zero. */
+export function perResident(amount: number, residents: number | null | undefined): number | null {
+  return residents && residents > 0 ? amount / residents : null;
+}
 
 function districtTotals(chamber: ChamberKey): DistrictTotal[] {
   const acc = new Map<string, DistrictTotal>();
   for (const d of districts) {
     if (d.chamber === chamber) {
-      acc.set(d.id, { district: d, amount: 0, count: 0, stateAmount: 0, federalAmount: 0 });
+      acc.set(d.id, {
+        district: d,
+        amount: 0,
+        count: 0,
+        stateAmount: 0,
+        federalAmount: 0,
+        population: population[d.id] ?? null,
+        perResident: null,
+      });
     }
   }
   for (const p of earmarks) {
@@ -81,6 +95,7 @@ function districtTotals(chamber: ChamberKey): DistrictTotal[] {
       else t.federalAmount += dollars;
     }
   }
+  for (const t of acc.values()) t.perResident = perResident(t.amount, t.population);
   return [...acc.values()].sort((a, b) => b.amount - a.amount);
 }
 

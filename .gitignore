@@ -6,3 +6,6 @@ node_modules/
 .DS_Store
 next-env.d.ts
 *.tsbuildinfo
+
+# Copied from node_modules by scripts/copy-maplibre-worker.mjs
+public/vendor/

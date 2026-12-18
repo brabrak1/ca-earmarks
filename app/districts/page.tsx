@@ -1,9 +1,19 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ChamberTabs } from "@/components/ChamberTabs";
+import { EarmarkMap } from "@/components/EarmarkMap";
 import { RankTable } from "@/components/RankTable";
 import { CHAMBER_LABEL, CHAMBERS } from "@/lib/data";
+import { binOf, quantileBreaks } from "@/lib/bins";
 import { totalsByChamber } from "@/lib/stats";
+
+// Step 1 preview: Assembly districts by dollars per resident. The chamber and measure
+// switches, legend and tooltip come next.
+const preview = totalsByChamber.ad;
+const previewBreaks = quantileBreaks(preview.map((t) => t.perResident));
+const previewBins = Object.fromEntries(
+  preview.map((t) => [t.district.id, binOf(t.perResident, previewBreaks)]),
+);
 
 export const metadata: Metadata = {
   title: "Project dollars by district",
@@ -25,6 +35,13 @@ export default function DistrictsPage() {
           is split by where the city&apos;s residents live. County-wide projects and projects that
           name no place aren&apos;t counted. <Link href="/methodology">How projects are placed</Link>
         </p>
+      </section>
+      <section className="card" aria-label="Map">
+        <EarmarkMap
+          chamber="ad"
+          bins={previewBins}
+          label="Map of California Assembly districts shaded by project dollars per resident. The table below has the same figures."
+        />
       </section>
       <section className="card" aria-label="Rankings">
         <ChamberTabs

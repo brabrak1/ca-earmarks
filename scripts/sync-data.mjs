@@ -1,5 +1,5 @@
-// Pulls the earmark data that District Pulse's pipeline builds, and keeps only
-// what this site needs. Run with `npm run sync`; a monthly GitHub Action does
+// Pulls the earmark data, district boundaries and populations that District
+// Pulse's pipeline builds, and keeps only what this site needs. Run with `npm run sync`; a monthly GitHub Action does
 // the same and commits any change.
 import { existsSync } from "node:fs";
 import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
@@ -15,11 +15,19 @@ async function get(path) {
   return res.json();
 }
 
-const [projects, districts, legislators] = await Promise.all([
+const [projects, districts, legislators, acs] = await Promise.all([
   get("data/projects.json"),
   get("public/data/districts.json"),
   get("public/data/legislators.json"),
+  get("public/data/acs.json"),
 ]);
+
+// District boundaries as vector tiles (every Senate, Assembly and House district and
+// county), for the map. Binary, so it's copied as is.
+const tiles = await fetch(base + "public/data/boundaries.pmtiles");
+if (!tiles.ok) throw new Error(`boundaries.pmtiles: HTTP ${tiles.status}`);
+await mkdir("public/data", { recursive: true });
+await writeFile("public/data/boundaries.pmtiles", Buffer.from(await tiles.arrayBuffer()));
 
 const slimDistricts = {
   generated: districts.generated,
@@ -50,6 +58,13 @@ const slimLegislators = { generated: legislators.generated, members };
 await writeFile("data/projects.json", JSON.stringify(projects));
 await writeFile("data/districts.json", JSON.stringify(slimDistricts));
 await writeFile("data/legislators.json", JSON.stringify(slimLegislators));
+// Residents per district (ACS 5-year estimates), for dollars per resident.
+const population = Object.fromEntries(
+  districts.districts
+    .map((d) => [d.id, acs.districts[d.id]?.population?.value])
+    .filter(([, n]) => typeof n === "number"),
+);
+await writeFile("data/population.json", JSON.stringify(population));
 console.log(
   `Synced ${projects.state.projects.length} state and ${projects.federal?.projects.length ?? 0} federal projects from ${REPO}@${BRANCH}.`,
 );

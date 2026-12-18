@@ -1,0 +1,37 @@
+.wrap {
+  position: relative;
+  height: 560px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: var(--border);
+  background: var(--color-page);
+}
+
+.map {
+  position: absolute;
+  inset: 0;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.error {
+  max-width: 40ch;
+  margin: 0;
+  padding: 8px 16px;
+  font: var(--type-small-size) / var(--type-small-line) var(--font-body);
+  color: var(--color-text);
+  background: var(--color-card);
+  border: var(--border);
+  border-radius: var(--radius);
+}
+
+@media (max-width: 1023px) {
+  .wrap {
+    height: 400px;
+  }
+}

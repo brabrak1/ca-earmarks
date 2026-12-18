@@ -6,6 +6,7 @@
 import projectsRaw from "@/data/projects.json";
 import districtsRaw from "@/data/districts.json";
 import legislatorsRaw from "@/data/legislators.json";
+import populationRaw from "@/data/population.json";
 
 export type ChamberKey = "sd" | "ad" | "ca";
 export const CHAMBERS: ChamberKey[] = ["sd", "ad", "ca"];
@@ -94,6 +95,8 @@ export const stateProjects = data.state.projects;
 export const federalProjects = data.federal.projects;
 
 export const districts = (districtsRaw as unknown as { districts: District[] }).districts;
+/** Residents per district, ACS 5-year estimates (see scripts/sync-data.mjs). */
+export const population = populationRaw as Record<string, number>;
 export const districtById: Record<string, District> = Object.fromEntries(
   districts.map((d) => [d.id, d]),
 );

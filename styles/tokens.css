@@ -49,6 +49,13 @@
   --color-scale-2: #a3c2f1;
   --color-scale-3: #5e92e0;
   --color-scale-4: #2257b5;
+  /* Earmark map shading: project dollars, five steps of one green, light to dark
+     (CIELAB lightness 92, 81, 67, 51, 34). Districts with none use --color-page. */
+  --color-money-1: #d9efdd;
+  --color-money-2: #a3d6ae;
+  --color-money-3: #62b47b;
+  --color-money-4: #2f8a50;
+  --color-money-5: #145c33;
   --color-improve: #1c7a48;
   --color-worsen: #b3261e;
   --color-ca-line: #9aa1ad;
