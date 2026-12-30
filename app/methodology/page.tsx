@@ -79,6 +79,25 @@ export default function Methodology() {
           &ldquo;the&rdquo; and trailing punctuation. Different spellings of the same
           organization can still appear separately.
         </p>
+        <p>
+          District pages also sort recipients into kinds, such as cities, counties, schools and
+          nonprofits. No source records this, so a short list of rules reads it from the name:
+          &ldquo;City of Fresno&rdquo; is a city and &ldquo;Glendale College Foundation&rdquo; a
+          nonprofit. A name the rules don&apos;t recognize is &ldquo;Other or unclear,&rdquo;
+          which includes many nonprofits and state projects that name a project instead of an
+          organization. &ldquo;No recipient named&rdquo; means the bill or disclosure table lists
+          none, as with about 40% of federal earmarks.
+        </p>
+      </section>
+
+      <section id="median" className={styles.body}>
+        <h2 className="section-heading">The median district</h2>
+        <p>
+          District pages compare a district with the median of its type: State Senate, State
+          Assembly or U.S. House. Districts are lined up by project dollars and the median is
+          halfway between the two in the middle. Dollars per resident are lined up separately, so
+          the two medians can come from different districts.
+        </p>
       </section>
 
       <section id="portraits" className={styles.body}>

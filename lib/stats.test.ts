@@ -1,9 +1,15 @@
 import { describe, expect, it } from "vitest";
 import { earmarks } from "./data";
 import { binOf, quantileBreaks } from "./bins";
+import { recipientType } from "./recipient-types";
+import { yearRows } from "./year-rows";
 import {
+  byAppropriationsBill,
+  chamberMedians,
   districtBreakdown,
+  districtRecipientTypes,
   isPlaced,
+  median,
   memberTotals,
   perResident,
   recipientKey,
@@ -104,5 +110,73 @@ describe("district breakdown", () => {
         }
       }
     }
+  });
+});
+
+describe("recipient types", () => {
+  it("read the kind of organization from the name", () => {
+    const cases: [string | null, string][] = [
+      ["City of Lemon Grove for Berry Street Park restrooms", "city"],
+      ["City of Los Angeles, Council District 6", "city"],
+      ["Culver City", "city"],
+      ["County of San Bernardino for Ayala Park", "county"],
+      ["Kings County Sheriff’s Office", "county"],
+      ["Children’s Hospital of Orange County", "other"],
+      ["San Diego Unified School District", "school"],
+      ["San Diego Unified Port District", "special"],
+      ["Contra Costa County Fire Protection District", "special"],
+      ["Coastal Conservancy", "state"],
+      ["Palos Verdes Peninsula Land Conservancy", "nonprofit"],
+      ["Glendale College Foundation", "nonprofit"],
+      ["Habitat for Humanity Riverside, Inc.", "nonprofit"],
+      ["Southern California Steelhead Habitat", "other"],
+      ["Yurok Tribe of California", "tribe"],
+      ["Livestock Methane Reduction", "other"],
+      [null, "none"],
+    ];
+    for (const [name, type] of cases) expect(recipientType(name), String(name)).toBe(type);
+  });
+
+  it("add up to each district's share-weighted total", () => {
+    for (const c of ["sd", "ad", "ca"] as const) {
+      for (const t of totalsByChamber[c]) {
+        expect(total(districtRecipientTypes(t.district.id)), t.district.id).toBeCloseTo(t.amount, 2);
+      }
+    }
+  });
+});
+
+describe("median district", () => {
+  it("is the middle value, or halfway between the middle two", () => {
+    expect(median([3, 1, 2])).toBe(2);
+    expect(median([4, 1, 3, 2])).toBe(2.5);
+  });
+
+  it("has as many districts above it as below", () => {
+    for (const c of ["sd", "ad", "ca"] as const) {
+      const above = totalsByChamber[c].filter((t) => t.amount > chamberMedians[c].amount).length;
+      const below = totalsByChamber[c].filter((t) => t.amount < chamberMedians[c].amount).length;
+      expect(above).toBe(below);
+    }
+  });
+});
+
+describe("member charts", () => {
+  it("add up to each member's total, by bill and by year", () => {
+    for (const t of memberTotals) {
+      expect(total(byAppropriationsBill(t.projects))).toBeCloseTo(t.amount, 2);
+      const years = yearRows(t.projects).reduce((s, y) => s + (y.federal?.amount ?? 0), 0);
+      expect(years).toBeCloseTo(t.amount, 2);
+    }
+  });
+});
+
+describe("year rows", () => {
+  it("cover every dollar, and tell years without data from years with $0", () => {
+    const rows = yearRows(earmarks);
+    const sum = rows.reduce((s, y) => s + (y.state?.amount ?? 0) + (y.federal?.amount ?? 0), 0);
+    expect(sum).toBeCloseTo(total(earmarks), 0);
+    expect(rows.find((y) => y.year === 2019)?.federal).toBeNull();
+    expect(rows.find((y) => y.year === 2025)?.federal).toEqual({ amount: 0, count: 0 });
   });
 });

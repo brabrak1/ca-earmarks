@@ -123,6 +123,8 @@ export type Earmark = {
   place: string | null;
   level: "point" | "place" | "county" | null;
   requestedBy: FederalMember[];
+  /** Federal only: the appropriations bill, e.g. "Transportation and Housing". */
+  appropriations: string | null;
   bill: string;
   url: string;
   districts: Partial<Record<ChamberKey, Shares>>;
@@ -146,6 +148,7 @@ export const earmarks: Earmark[] = [
       place: p.places[0]?.name ?? null,
       level: p.level,
       requestedBy: [],
+      appropriations: null,
       bill: `${p.bill}, ${p.where}`,
       url: p.url,
       districts: p.districts,
@@ -162,6 +165,7 @@ export const earmarks: Earmark[] = [
       place: p.places[0]?.name ?? null,
       level: p.level,
       requestedBy: p.members,
+      appropriations: p.bill,
       bill: `${p.bill} (${p.law})`,
       url: p.url,
       districts: p.districts,

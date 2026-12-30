@@ -1,0 +1,43 @@
+.chart {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.loading {
+  flex: 1;
+  border-radius: var(--radius-small);
+}
+
+.details {
+  margin-top: 16px;
+}
+
+.summary {
+  width: fit-content;
+  cursor: pointer;
+  border-radius: var(--radius-small);
+  font: 600 var(--type-small-size) / var(--type-small-line) var(--font-body);
+  color: var(--color-accent);
+}
+
+.summary:hover {
+  color: var(--color-accent-hover);
+}
+
+.summary:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-accent);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* Positioned, so the hidden caption is clipped here instead of widening the page. */
+.scroll {
+  position: relative;
+  margin-top: 8px;
+  overflow-x: auto;
+}
+
+.source {
+  margin-top: 16px;
+}

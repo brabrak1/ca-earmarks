@@ -8,6 +8,7 @@ import {
   type Earmark,
   type FederalMember,
 } from "./data";
+import { recipientType, type RecipientType } from "./recipient-types";
 
 export function total(list: { amount: number }[]): number {
   return list.reduce((s, p) => s + p.amount, 0);
@@ -15,11 +16,6 @@ export function total(list: { amount: number }[]): number {
 
 // Kept in lib/format.ts so client components can use it without the data.
 export { formatDollars } from "./format";
-
-/** Budget Act of 2026 covers fiscal year 2026–27. */
-export function stateFiscalYear(year: number): string {
-  return `${year}–${String((year + 1) % 100).padStart(2, "0")}`;
-}
 
 /** Sum of amounts per year, oldest first, with years that had none filled in as 0. */
 export function byYear(list: Earmark[], years: number[]): { year: number; amount: number; count: number }[] {
@@ -153,6 +149,58 @@ export function districtBreakdown(id: string, years: number[], top = 5): Distric
     years: [...byYearMap.values()],
     recipients: [...recipients.values()].sort((a, b) => b.amount - a.amount).slice(0, top),
   };
+}
+
+/** A district's share-weighted dollars by kind of recipient, largest first, unknowns last. */
+export function districtRecipientTypes(
+  id: string,
+): { type: RecipientType; amount: number; count: number }[] {
+  const acc = new Map<RecipientType, { type: RecipientType; amount: number; count: number }>();
+  for (const { project: p, share } of placedInDistrict(id)) {
+    const type = recipientType(p.recipient);
+    const t = acc.get(type) ?? { type, amount: 0, count: 0 };
+    t.amount += p.amount * share;
+    t.count += 1;
+    acc.set(type, t);
+  }
+  const last = (t: RecipientType) => (t === "none" ? 2 : t === "other" ? 1 : 0);
+  return [...acc.values()].sort((a, b) => last(a.type) - last(b.type) || b.amount - a.amount);
+}
+
+/** The middle value; with an even count, halfway between the two middle ones. */
+export function median(values: number[]): number {
+  if (!values.length) return 0;
+  const s = [...values].sort((a, b) => a - b);
+  const mid = Math.floor(s.length / 2);
+  return s.length % 2 ? s[mid] : (s[mid - 1] + s[mid]) / 2;
+}
+
+/** The median district of each type, by share-weighted dollars and by dollars per resident. */
+export const chamberMedians = Object.fromEntries(
+  CHAMBERS.map((c) => [
+    c,
+    {
+      amount: median(totalsByChamber[c].map((t) => t.amount)),
+      perResident: median(
+        totalsByChamber[c].map((t) => t.perResident).filter((v): v is number => v != null),
+      ),
+    },
+  ]),
+) as Record<ChamberKey, { amount: number; perResident: number }>;
+
+/** Federal dollars by appropriations bill, largest first. */
+export function byAppropriationsBill(
+  list: Earmark[],
+): { bill: string; amount: number; count: number }[] {
+  const acc = new Map<string, { bill: string; amount: number; count: number }>();
+  for (const p of list) {
+    if (!p.appropriations) continue;
+    const t = acc.get(p.appropriations) ?? { bill: p.appropriations, amount: 0, count: 0 };
+    t.amount += p.amount;
+    t.count += 1;
+    acc.set(p.appropriations, t);
+  }
+  return [...acc.values()].sort((a, b) => b.amount - a.amount);
 }
 
 /** One placed project's share in a district, or null if it isn't there. */

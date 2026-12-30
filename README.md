@@ -9,7 +9,7 @@ A companion to [District Pulse](https://github.com/brabrak1/DistrictPulse), whos
 - `/`: statewide totals by year, top districts, top House members, biggest recipients
 - `/projects`: search and filter every project (source, year, district, free text); filters live in the URL so a view can be shared
 - `/districts`: every Senate, Assembly and U.S. House district ranked by project dollars
-- `/district/[id]`: one district's projects, by year, with its share of projects in shared cities
+- `/district/[id]`: one district's projects, with charts by year, by kind of recipient (rules in `lib/recipient-types.ts`) and against the median district
 - `/members`, `/member/[bioguide]`: federal earmarks by the House member who requested them
 - `/methodology`: sources, how projects are placed, and caveats
 

@@ -14,43 +14,8 @@ import type { NameType, ValueType } from "recharts/types/component/DefaultToolti
 import type { ChamberKey } from "@/lib/data";
 import { formatDollars } from "@/lib/format";
 import type { DistrictBreakdown, MapDistrict } from "@/lib/map-rows";
+import { C, LegendRow, niceMax, SERIES, shortDollars, TICK } from "./chart-parts";
 import styles from "./CompareCharts.module.css";
-
-// Mirrors styles/tokens.css (Recharts needs literal values). State and federal were
-// checked with the dataviz palette validator: colorblind-safe, 3:1 or better on white.
-const C = {
-  state: "#1f5fcc",
-  federal: "#b85c00",
-  // One series (recipients): the darkest-but-one money green.
-  single: "#2f8a50",
-  grid: "#e3e5e9",
-  text: "#16191f",
-  textSecondary: "#4a505c",
-  surface: "#ffffff",
-};
-
-const SERIES = [
-  { key: "state", name: "State budget", color: C.state },
-  { key: "federal", name: "Federal earmarks", color: C.federal },
-] as const;
-
-const TICK = { fontSize: 12, fill: C.textSecondary };
-
-/** "$12M", "$850K", "$0" for axis ticks. */
-function shortDollars(n: number): string {
-  if (n >= 1e9) return `$${+(n / 1e9).toFixed(1)}B`;
-  if (n >= 1e6) return `$${+(n / 1e6).toFixed(1)}M`;
-  if (n >= 1e3) return `$${Math.round(n / 1e3)}K`;
-  return `$${Math.round(n)}`;
-}
-
-/** A rounded axis top a little above the largest value, shared by every small multiple. */
-function niceMax(n: number): number {
-  if (n <= 0) return 1;
-  const p = 10 ** Math.floor(Math.log10(n));
-  const steps = [1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10];
-  return (steps.find((s) => s * p >= n) ?? 10) * p;
-}
 
 function TipBox({ active, payload, label }: TooltipContentProps<ValueType, NameType>) {
   if (!active || !payload?.length) return null;
@@ -79,19 +44,6 @@ function RecipientTick({ x, y, payload }: { x?: number | string; y?: number | st
       <title>{name}</title>
       {short}
     </text>
-  );
-}
-
-function LegendRow({ series }: { series: readonly { key: string; name: string; color: string }[] }) {
-  return (
-    <ul className={styles.legend}>
-      {series.map((s) => (
-        <li key={s.key}>
-          <span className={styles.swatch} style={{ background: s.color }} aria-hidden="true" />
-          {s.name}
-        </li>
-      ))}
-    </ul>
   );
 }
 

@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { BarList } from "@/components/BarList";
+import { BarsChart, YearChart } from "@/components/Charts";
+import { ChartTable, YearTable } from "@/components/ChartTable";
 import { Portrait } from "@/components/Portrait";
 import { ProjectTable, type TableRow } from "@/components/ProjectTable";
+import { SourceNote } from "@/components/SourceNote";
 import { Stats } from "@/components/Stats";
 import {
   CHAMBER_LABEL,
@@ -12,15 +14,18 @@ import {
   members,
   TITLE,
 } from "@/lib/data";
-import { joinNames } from "@/lib/format";
+import { countProjects, formatPerResident, joinNames } from "@/lib/format";
+import { RECIPIENT_TYPE_LABEL } from "@/lib/recipient-types";
 import {
-  byYear,
+  chamberMedians,
   districtRank,
+  districtRecipientTypes,
   formatDollars,
   memberByBioguide,
   placedInDistrict,
   total,
 } from "@/lib/stats";
+import { federalYearRows, yearRows } from "@/lib/year-rows";
 import { FEDERAL_YEARS, STATE_YEARS } from "@/lib/years";
 import styles from "./page.module.css";
 
@@ -48,6 +53,14 @@ export async function generateMetadata({ params }: PageProps<"/district/[id]">):
 
 const IN_DISTRICT = 0.9;
 
+/** "AD 52's $90.6 million is 24% above the median, $73 million." */
+function versusMedian(label: string, here: number, median: number): string {
+  if (median <= 0) return "";
+  const pct = Math.round((here / median - 1) * 100);
+  const how = pct === 0 ? "about the same as" : `${Math.abs(pct)}% ${pct > 0 ? "above" : "below"}`;
+  return `${label}\u2019s ${formatDollars(here)} is ${how} the median, ${formatDollars(median)}.`;
+}
+
 export default async function DistrictPage({ params }: PageProps<"/district/[id]">) {
   const { id } = await params;
   const d = districtById[id];
@@ -61,6 +74,23 @@ export default async function DistrictPage({ params }: PageProps<"/district/[id]
   const federal = list.filter((p) => p.source === "federal");
   const weighted = (rows: TableRow[]) =>
     rows.map((p) => ({ ...p, amount: p.amount * (p.share ?? 1) }));
+  const house = d.chamber === "ca";
+  const years = (house ? federalYearRows : yearRows)(weighted(list));
+  const types = districtRecipientTypes(id);
+  const medians = chamberMedians[d.chamber];
+  const comparisons = [
+    { title: "Project dollars", here: r.total.amount, median: medians.amount, format: formatDollars },
+    ...(r.total.perResident != null
+      ? [
+          {
+            title: "Dollars per resident",
+            here: r.total.perResident,
+            median: medians.perResident,
+            format: formatPerResident,
+          },
+        ]
+      : []),
+  ];
   const rep = m?.bioguide ? memberByBioguide[m.bioguide] : undefined;
 
   return (
@@ -138,44 +168,96 @@ export default async function DistrictPage({ params }: PageProps<"/district/[id]
 
       <section className="card" aria-labelledby="by-year">
         <h2 id="by-year" className="section-heading">
-          By year
+          Project dollars by year
         </h2>
-        {d.chamber !== "ca" ? (
-          <>
-            <h3 className="label lede">State budget, by Budget Act year</h3>
-            <BarList
-              label={`State project dollars in ${d.label} by year`}
-              bars={byYear(weighted(state), STATE_YEARS)
-                .reverse()
-                .map((y) => ({
-                  key: `s${y.year}`,
-                  label: String(y.year),
-                  value: y.amount,
-                  display: formatDollars(y.amount),
-                  detail: `${y.count} projects`,
-                }))}
-            />
-          </>
-        ) : null}
-        <h3 className="label lede">Federal earmarks, by fiscal year</h3>
-        <BarList
-          label={`Federal earmark dollars in ${d.label} by fiscal year`}
-          emptyText="No earmarks"
-          bars={byYear(weighted(federal), FEDERAL_YEARS)
-            .reverse()
-            .map((y) => ({
-              key: `f${y.year}`,
-              label: `FY ${y.year}`,
-              value: y.amount,
-              display: formatDollars(y.amount),
-              detail: `${y.count} projects`,
-            }))}
-        />
         <p className="small secondary lede">
+          {house
+            ? "Federal earmarks by fiscal year."
+            : `State projects by Budget Act year (${STATE_YEARS[0]} on) and federal earmarks by fiscal year (${FEDERAL_YEARS[0]} on).`}{" "}
           Projects in a city {d.label} shares count by the share of the city&apos;s residents who
           live here.
         </p>
+        <YearChart
+          rows={years}
+          federalOnly={house}
+          label={`Column chart of project dollars in ${d.label} by year`}
+        />
+        <YearTable
+          rows={years}
+          federalOnly={house}
+          caption={`Project dollars in ${d.label} by year`}
+        />
+        <SourceNote state={!house} method="placing" />
       </section>
+
+      <div className={styles.grid}>
+        <section className="card" aria-labelledby="median">
+          <h2 id="median" className="section-heading">
+            Compared with the median district
+          </h2>
+          <p className="small secondary lede">
+            Half of the {r.of} {CHAMBER_LABEL[d.chamber]} districts get more than the median and
+            half get less. {versusMedian(d.label, r.total.amount, medians.amount)}
+          </p>
+          {comparisons.map((c) => (
+            <div key={c.title}>
+              <h3 className={`label ${styles.chartLabel}`}>{c.title}</h3>
+              <BarsChart
+                label={`Bar chart: ${c.title.toLowerCase()} in ${d.label} and the median district`}
+                bars={[
+                  { label: d.label, value: c.here, display: c.format(c.here) },
+                  { label: "Median district", value: c.median, display: c.format(c.median), muted: true },
+                ]}
+              />
+            </div>
+          ))}
+          <ChartTable
+            caption={`${d.label} and the median ${CHAMBER_LABEL[d.chamber]} district`}
+            head={["Measure", d.label, "Median district"]}
+            rows={comparisons.map((c) => [
+              { text: c.title },
+              { text: c.format(c.here) },
+              { text: c.format(c.median) },
+            ])}
+          />
+          <SourceNote state={!house} residents method="median" />
+        </section>
+
+        <section className="card" aria-labelledby="recipient-types">
+          <h2 id="recipient-types" className="section-heading">
+            Who gets the money
+          </h2>
+          <p className="small secondary lede">
+            Project dollars in {d.label} by kind of recipient, sorted by rules that read the
+            recipient&apos;s name. Some projects name no recipient.
+          </p>
+          {types.length ? (
+            <>
+              <BarsChart
+                label={`Bar chart of project dollars in ${d.label} by kind of recipient`}
+                bars={types.map((t) => ({
+                  label: RECIPIENT_TYPE_LABEL[t.type],
+                  value: t.amount,
+                  display: formatDollars(t.amount),
+                  detail: countProjects(t.count),
+                }))}
+              />
+              <ChartTable
+                caption={`Project dollars in ${d.label} by kind of recipient`}
+                head={["Recipient", "Dollars", "Projects"]}
+                rows={types.map((t) => [
+                  { text: RECIPIENT_TYPE_LABEL[t.type] },
+                  { text: formatDollars(t.amount) },
+                  { text: String(t.count) },
+                ])}
+              />
+            </>
+          ) : (
+            <p className="lede">No projects are placed in {d.label}.</p>
+          )}
+          <SourceNote state={!house} method="recipients" />
+        </section>
+      </div>
 
       <section className="card" aria-labelledby="in-district">
         <h2 id="in-district" className="section-heading">

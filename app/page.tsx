@@ -2,19 +2,21 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { BarList } from "@/components/BarList";
 import { ChamberTabs } from "@/components/ChamberTabs";
+import { YearChart } from "@/components/Charts";
+import { YearTable } from "@/components/ChartTable";
 import { Portrait } from "@/components/Portrait";
+import { SourceNote } from "@/components/SourceNote";
 import { Stats } from "@/components/Stats";
 import { CHAMBER_LABEL, CHAMBERS, data, earmarks } from "@/lib/data";
 import {
-  byYear,
   formatDollars,
   memberTotals,
   recipientTotals,
-  stateFiscalYear,
   total,
   totalsByChamber,
 } from "@/lib/stats";
-import { FEDERAL_YEARS, STATE_YEARS } from "@/lib/years";
+import { yearRows } from "@/lib/year-rows";
+import { FEDERAL_YEARS } from "@/lib/years";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
@@ -23,10 +25,12 @@ export const metadata: Metadata = {
 
 const state = earmarks.filter((p) => p.source === "state");
 const federal = earmarks.filter((p) => p.source === "federal");
+const years = yearRows(earmarks);
 const TOP = 10;
 
 export default function Home() {
   const fedNotes = data.federal.notes;
+  const lastYear = data.state.lastYear;
   return (
     <>
       <section className={`card ${styles.hero}`} aria-labelledby="home-title">
@@ -68,54 +72,25 @@ export default function Home() {
         </div>
       </section>
 
-      <div className={styles.grid}>
-        <section className="card" aria-labelledby="state-years">
-          <h2 id="state-years" className="section-heading">
-            State budget projects by year
-          </h2>
-          <BarList
-            label="State budget project dollars by Budget Act year"
-            bars={byYear(state, STATE_YEARS)
-              .reverse()
-              .map((y) => ({
-                key: String(y.year),
-                label: `${y.year} (${stateFiscalYear(y.year)})`,
-                value: y.amount,
-                display: formatDollars(y.amount),
-                detail: `${y.count} projects`,
-                href: `/projects?source=state&year=${y.year}`,
-              }))}
-          />
+      <section className="card" aria-labelledby="by-year">
+        <h2 id="by-year" className="section-heading">
+          Project dollars by year
+        </h2>
+        <p className="small secondary lede">
+          State projects by Budget Act year ({data.state.firstYear} on) and federal earmarks by
+          fiscal year ({FEDERAL_YEARS[0]} on). The two years overlap but don&apos;t match: the
+          Budget Act of {lastYear} covers July {lastYear} to June {lastYear + 1}, and federal fiscal
+          year {lastYear} covers October {lastYear - 1} to September {lastYear}.
+        </p>
+        <YearChart rows={years} label="Column chart of state and federal project dollars by year" />
+        {fedNotes.length ? (
           <p className={`small secondary ${styles.note}`}>
-            By Budget Act year. Amounts are as last amended.
+            {fedNotes.map((n) => `Federal fiscal year ${n.fy}: ${n.text}`).join(" ")}
           </p>
-        </section>
-
-        <section className="card" aria-labelledby="fed-years">
-          <h2 id="fed-years" className="section-heading">
-            Federal earmarks by fiscal year
-          </h2>
-          <BarList
-            label="Federal earmark dollars by fiscal year"
-            emptyText="No earmarks"
-            bars={byYear(federal, FEDERAL_YEARS)
-              .reverse()
-              .map((y) => ({
-                key: String(y.year),
-                label: `FY ${y.year}`,
-                value: y.amount,
-                display: formatDollars(y.amount),
-                detail: `${y.count} projects`,
-                href: `/projects?source=federal&year=${y.year}`,
-              }))}
-          />
-          {fedNotes.length ? (
-            <p className={`small secondary ${styles.note}`}>
-              {fedNotes.map((n) => `Fiscal year ${n.fy}: ${n.text}`).join(" ")}
-            </p>
-          ) : null}
-        </section>
-      </div>
+        ) : null}
+        <YearTable rows={years} caption="State and federal project dollars by year" links />
+        <SourceNote />
+      </section>
 
       <section className="card" aria-labelledby="top-districts">
         <h2 id="top-districts" className="section-heading">

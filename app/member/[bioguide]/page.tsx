@@ -1,11 +1,22 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { BarList } from "@/components/BarList";
+import { BarsChart, YearChart } from "@/components/Charts";
+import { ChartTable, YearTable } from "@/components/ChartTable";
 import { Portrait } from "@/components/Portrait";
 import { ProjectTable } from "@/components/ProjectTable";
+import { SourceNote } from "@/components/SourceNote";
 import { Stats } from "@/components/Stats";
-import { formatDollars, memberByBioguide, memberTotals, byYear, recipientKey } from "@/lib/stats";
+import { data } from "@/lib/data";
+import { countProjects } from "@/lib/format";
+import {
+  byAppropriationsBill,
+  formatDollars,
+  memberByBioguide,
+  memberTotals,
+  recipientKey,
+} from "@/lib/stats";
+import { federalYearRows } from "@/lib/year-rows";
 import { FEDERAL_YEARS } from "@/lib/years";
 
 export const dynamicParams = false;
@@ -30,6 +41,8 @@ export default async function MemberPage({ params }: PageProps<"/member/[bioguid
   if (!t) notFound();
   const rank = memberTotals.indexOf(t) + 1;
   const recipients = new Set(t.projects.map((p) => recipientKey(p.recipient ?? p.title)));
+  const years = federalYearRows(t.projects);
+  const bills = byAppropriationsBill(t.projects);
   return (
     <>
       <section className="card" aria-labelledby="member-title">
@@ -71,19 +84,52 @@ export default async function MemberPage({ params }: PageProps<"/member/[bioguid
         <h2 id="member-years" className="section-heading">
           By fiscal year
         </h2>
-        <BarList
-          label={`Earmark dollars Rep. ${t.member.name} requested, by fiscal year`}
-          emptyText="None"
-          bars={byYear(t.projects, FEDERAL_YEARS)
-            .reverse()
-            .map((y) => ({
-              key: String(y.year),
-              label: `FY ${y.year}`,
-              value: y.amount,
-              display: formatDollars(y.amount),
-              detail: `${y.count} projects`,
-            }))}
+        <YearChart
+          rows={years}
+          federalOnly
+          label={`Column chart of earmark dollars Rep. ${t.member.name} requested, by fiscal year`}
         />
+        {data.federal.notes.length ? (
+          <p className="small secondary lede">
+            {data.federal.notes.map((n) => `Fiscal year ${n.fy}: ${n.text}`).join(" ")}
+          </p>
+        ) : null}
+        <YearTable
+          rows={years}
+          federalOnly
+          caption={`Earmark dollars Rep. ${t.member.name} requested, by fiscal year`}
+        />
+        <SourceNote state={false} />
+      </section>
+      <section className="card" aria-labelledby="member-bills">
+        <h2 id="member-bills" className="section-heading">
+          By appropriations bill
+        </h2>
+        <p className="small secondary lede">
+          Each yearly spending bill funds a set of federal agencies. Transportation and Housing,
+          for example, covers the Departments of Transportation and of Housing and Urban
+          Development.
+        </p>
+        <BarsChart
+          color="federal"
+          label={`Bar chart of earmark dollars Rep. ${t.member.name} requested, by appropriations bill`}
+          bars={bills.map((b) => ({
+            label: b.bill,
+            value: b.amount,
+            display: formatDollars(b.amount),
+            detail: countProjects(b.count),
+          }))}
+        />
+        <ChartTable
+          caption={`Earmark dollars Rep. ${t.member.name} requested, by appropriations bill`}
+          head={["Bill", "Dollars", "Projects"]}
+          rows={bills.map((b) => [
+            { text: b.bill },
+            { text: formatDollars(b.amount) },
+            { text: String(b.count) },
+          ])}
+        />
+        <SourceNote state={false} />
       </section>
       <section className="card" aria-labelledby="member-projects">
         <h2 id="member-projects" className="section-heading">

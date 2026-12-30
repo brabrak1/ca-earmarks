@@ -38,3 +38,8 @@ export function formatPerResident(n: number): string {
 export function formatResidents(n: number): string {
   return Math.round(n).toLocaleString("en-US");
 }
+
+/** "1 project", "43 projects". */
+export function countProjects(n: number): string {
+  return `${n.toLocaleString("en-US")} ${n === 1 ? "project" : "projects"}`;
+}
